@@ -44,7 +44,7 @@ function TimelineItem({ event, side }: { event: TimelineEvent; side: Side }) {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="hidden w-5/12 pr-8 text-right md:block lg:pr-12"
         >
-          <div className="bg-surface ring-border inline-block rounded-2xl p-4 shadow-xl ring-1 lg:p-6">
+          <div className="bg-surface/80 backdrop-blur-sm ring-border inline-block rounded-2xl p-4 ring-1 lg:p-6">
             <h3 className="text-accent mb-2 text-xl font-bold lg:text-2xl">
               {event.year}
             </h3>
@@ -101,7 +101,7 @@ function TimelineItem({ event, side }: { event: TimelineEvent; side: Side }) {
               ease: 'easeInOut',
             },
           }}
-          className="relative z-10 h-5 w-5 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 shadow-lg md:h-6 md:w-6"
+          className="relative z-10 h-5 w-5 rounded-full bg-accent shadow-lg md:h-6 md:w-6"
         >
           <motion.div
             animate={{
@@ -113,7 +113,7 @@ function TimelineItem({ event, side }: { event: TimelineEvent; side: Side }) {
               repeat: Infinity,
               ease: 'easeInOut',
             }}
-            className="absolute inset-0 rounded-full bg-orange-400"
+            className="absolute inset-0 rounded-full bg-accent"
           />
         </motion.div>
       </div>
@@ -126,7 +126,7 @@ function TimelineItem({ event, side }: { event: TimelineEvent; side: Side }) {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="ml-auto hidden w-5/12 pl-8 text-left md:block lg:pl-12"
         >
-          <div className="bg-surface ring-border inline-block rounded-2xl p-4 shadow-xl ring-1 lg:p-6">
+          <div className="bg-surface/80 backdrop-blur-sm ring-border inline-block rounded-2xl p-4 ring-1 lg:p-6">
             <h3 className="text-accent mb-2 text-xl font-bold lg:text-2xl">
               {event.year}
             </h3>
@@ -164,7 +164,7 @@ function TimelineItem({ event, side }: { event: TimelineEvent; side: Side }) {
         transition={{ duration: 0.6, delay: 0.2 }}
         className="ml-auto w-[calc(100%-3.5rem)] text-left md:hidden"
       >
-        <div className="bg-surface ring-border rounded-2xl p-4 shadow-xl ring-1">
+        <div className="bg-surface/80 backdrop-blur-sm ring-border rounded-2xl p-4 ring-1">
           <h3 className="text-accent mb-2 text-lg font-bold">{event.year}</h3>
           <h4 className="text-fg-strong mb-2 text-base font-semibold">
             {event.title}
@@ -211,7 +211,7 @@ export default function AboutView({
   const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
   return (
-    <div className="bg-bg min-h-screen pt-24 pb-20 sm:pt-28 lg:pt-32">
+    <div className="relative min-h-screen pt-24 pb-20 sm:pt-28 lg:pt-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header */}
         <motion.div
@@ -220,7 +220,10 @@ export default function AboutView({
           transition={{ duration: 0.6 }}
           className="mb-16 text-center sm:mb-20"
         >
-          <h1 className="text-fg-strong mb-4 text-3xl font-bold sm:text-4xl md:text-5xl">
+          <p className="text-accent mb-3 font-mono text-xs font-medium tracking-[0.18em] uppercase">
+            My journey
+          </p>
+          <h1 className="text-fg-strong mb-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
             About <span className="text-accent">Me</span>
           </h1>
           <p className="text-muted text-base sm:text-lg md:text-xl">
@@ -239,7 +242,7 @@ export default function AboutView({
           {/* Vertical Line - Animated Progress */}
           <motion.div
             style={{ height: lineHeight }}
-            className="absolute top-0 left-8 w-0.5 -translate-x-1/2 bg-gradient-to-b from-orange-500 to-orange-600 md:left-1/2 md:w-1"
+            className="absolute top-0 left-8 w-0.5 -translate-x-1/2 bg-accent md:left-1/2 md:w-1"
           />
 
           {/* Timeline Events */}

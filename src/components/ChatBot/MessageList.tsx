@@ -23,11 +23,11 @@ const MessageList = ({ messages, isTyping }: MessageListProps) => {
           className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
         >
           <div
-            className={`max-w-[80%] ${
+            className={`max-w-[85%] ${
               message.role === 'user'
-                ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white'
+                ? 'bg-accent text-accent-contrast'
                 : 'bg-surface-2 text-fg-strong'
-            } rounded-2xl px-4 py-3 shadow-sm`}
+            } rounded-2xl px-4 py-3`}
           >
             {/* Message content */}
             <div className="prose prose-sm max-w-none text-sm">
@@ -37,11 +37,25 @@ const MessageList = ({ messages, isTyping }: MessageListProps) => {
                     <p className="mb-2 last:mb-0">{children}</p>
                   ),
                   strong: ({ children }) => (
-                    <strong className="font-bold">{children}</strong>
+                    <strong className="font-semibold">{children}</strong>
+                  ),
+                  ul: ({ children }) => (
+                    <ul className="mb-2 list-disc space-y-1 pl-4 last:mb-0">
+                      {children}
+                    </ul>
+                  ),
+                  ol: ({ children }) => (
+                    <ol className="mb-2 list-decimal space-y-1 pl-4 last:mb-0">
+                      {children}
+                    </ol>
                   ),
                   a: ({ href, children }) => (
                     <a
-                      href={href}
+                      href={
+                        href && /^(https?:|mailto:|tel:|\/)/.test(href)
+                          ? href
+                          : undefined
+                      }
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-accent hover:underline"
@@ -63,7 +77,7 @@ const MessageList = ({ messages, isTyping }: MessageListProps) => {
             {/* Timestamp */}
             <p
               className={`mt-1 text-xs ${
-                message.role === 'user' ? 'text-white/70' : 'text-muted'
+                message.role === 'user' ? 'opacity-70' : 'text-muted'
               }`}
             >
               {new Date(message.timestamp).toLocaleTimeString('en-US', {

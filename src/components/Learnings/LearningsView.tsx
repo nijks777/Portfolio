@@ -28,7 +28,7 @@ export default function LearningsView({
   };
 
   return (
-    <div className="bg-bg min-h-screen pt-24 pb-16 sm:pt-28 lg:pt-32">
+    <div className="relative min-h-screen pt-24 pb-16 sm:pt-28 lg:pt-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -37,7 +37,10 @@ export default function LearningsView({
           transition={{ duration: 0.6 }}
           className="mb-12 text-center"
         >
-          <h1 className="text-fg-strong mb-4 text-4xl font-bold sm:text-5xl md:text-6xl">
+          <p className="text-accent mb-3 font-mono text-xs font-medium tracking-[0.18em] uppercase">
+            Learning
+          </p>
+          <h1 className="text-fg-strong mb-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
             Certifications & Learning
           </h1>
           <p className="text-muted mx-auto max-w-2xl text-base sm:text-lg">
@@ -98,7 +101,7 @@ function CertificateCard({
       rel="noopener noreferrer"
       variants={variants}
       whileHover={{ y: -8 }}
-      className="group bg-surface ring-border relative block cursor-pointer overflow-hidden rounded-2xl shadow-lg ring-1 transition-all hover:shadow-xl"
+      className="group bg-surface/80 backdrop-blur-sm ring-border relative block cursor-pointer overflow-hidden rounded-2xl ring-1 transition-all hover:ring-border-strong"
     >
       {/* Certificate Header */}
       <div className="bg-surface-2 border-border border-b p-4 sm:p-6">
@@ -106,7 +109,7 @@ function CertificateCard({
           <motion.div
             whileHover={{ scale: 1.1, rotate: 5 }}
             transition={{ duration: 0.3 }}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-500 shadow-md sm:h-12 sm:w-12"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-accent shadow-md sm:h-12 sm:w-12"
           >
             <Award className="h-5 w-5 text-white sm:h-6 sm:w-6" />
           </motion.div>
@@ -139,7 +142,7 @@ function CertificateCard({
         </div>
 
         {/* View Certificate Button */}
-        <div className="flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-2 text-xs font-medium text-white shadow-md transition-all group-hover:from-orange-600 group-hover:to-orange-700 group-hover:shadow-lg sm:py-2.5 sm:text-sm">
+        <div className="flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2 text-xs font-medium text-accent-contrast shadow-md transition-all group-hover:bg-accent-strong group-hover:shadow-lg sm:py-2.5 sm:text-sm">
           <span>View Certificate</span>
           <ExternalLink className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 sm:h-4 sm:w-4" />
         </div>

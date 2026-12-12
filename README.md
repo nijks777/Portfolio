@@ -1,84 +1,61 @@
 # Portfolio
 
-A modern, full-stack portfolio website built with Next.js, showcasing frontend, backend, and AI skills.
+Jalaj Sharma's portfolio site: a Next.js app whose content (profile, projects,
+career timeline, certificates, photos and resume) is edited from a built-in
+admin portal, with no database and no redeploy.
 
 ## Features
 
-- **Modern Tech Stack**: Next.js 15, TypeScript, Tailwind CSS
-- **Responsive Design**: Mobile-first approach with beautiful UI
-- **AI-Powered Chat**: LangGraph-based chatbot - "Talk to Jalaj AI"
-- **Interactive Timeline**: Visual journey from birth to present
-- **Project Showcase**: Detailed project cards with live demos and GitHub links
-- **Resume Download**: One-click resume download functionality
-- **Database Integration**: Neon DB with Prisma ORM
+- **Admin portal** at `/admin` (or its own subdomain): edit the profile and
+  photo, project sections and project tiles, the career timeline with photos,
+  certificates, the "currently learning" topics, and upload a new resume.
+  Changes show on the live site immediately.
+- **File-based content**: everything is stored as JSON and uploads in a data
+  folder, with automatic backups on every save.
+- **AI engineering showcase**: animated cards for RAG, agents, multimodal,
+  structured output, guardrails and evals, over a light interactive network
+  background.
+- **"Ask about me" chat**: suggested questions out of the box; with an
+  Anthropic API key, visitors can ask free-form questions answered from the
+  portfolio's own content and resume.
+- Responsive, dark-first design that respects reduced-motion settings.
 
-## Tech Stack
+## Tech stack
 
-- **Frontend**: Next.js 15, React, TypeScript, Tailwind CSS
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
-- **Database**: Neon DB (PostgreSQL)
-- **ORM**: Prisma
-- **AI/ML**: LangGraph, LangChain
-- **Deployment**: Vercel
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Framer Motion,
+lucide-react, and the Anthropic TypeScript SDK for the chat.
 
-## Getting Started
+## Getting started
 
-1. Clone the repository
-```bash
-git clone https://github.com/nijks777/Portfolio.git
-cd Portfolio
-```
-
-2. Install dependencies
 ```bash
 npm install
-```
-
-3. Set up environment variables
-```bash
-cp .env.example .env.local
-```
-Then fill in your environment variables in `.env.local`
-
-4. Run the development server
-```bash
+cp .env.example .env.local      # then fill in the values
+npm run admin:hash-password     # paste the printed line into .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
+Open http://localhost:3000 for the site and http://localhost:3000/admin for
+the portal.
 
-## Project Structure
+Production: `npm run build && npm run start`. Setup for a server, the admin
+subdomain, HTTPS, backups and every environment variable is in
+[docs/admin.md](docs/admin.md).
+
+## Project structure
 
 ```
-├── app/                  # Next.js app directory
-├── src/
-│   ├── components/      # React components
-│   │   ├── Header/     # Navigation header
-│   │   ├── Footer/     # Footer component
-│   │   ├── UI/         # Reusable UI components
-│   │   ├── Chat/       # AI chat components
-│   │   ├── Timeline/   # Life cycle timeline
-│   │   ├── Projects/   # Project showcase
-│   │   ├── About/      # About me section
-│   │   └── Contact/    # Contact form
-│   ├── lib/            # Utility functions
-│   │   ├── db/         # Database utilities
-│   │   ├── utils/      # Helper functions
-│   │   └── agents/     # LangGraph agents
-│   ├── hooks/          # Custom React hooks
-│   ├── types/          # TypeScript types
-│   └── styles/         # Global styles
-└── public/             # Static assets
-    └── assets/
-        ├── images/     # Image files
-        ├── resume/     # Resume PDF
-        └── icons/      # Icon files
+app/
+  (site)/          public pages
+  admin/           admin portal (login + editors)
+  api/             admin, media, resume and chat endpoints
+content/seed/      committed default content
+src/
+  components/      UI (Admin, Focus, Background, ChatBot, Home, ...)
+  lib/content/     file-based content store
+  lib/admin/       auth and route guards
+  lib/chat/        chat grounding and limits
+proxy.ts           admin redirects and admin-host routing
 ```
-
-## Development Phases
-
-See [Steps.md](Steps.md) for detailed development roadmap (20 phases, 200 steps).
 
 ## License
 

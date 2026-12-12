@@ -22,6 +22,11 @@
   --accent-strong: #fb8a3c;
   --accent-soft: rgba(249, 115, 22, 0.12);
   --accent-contrast: #0a0c10;
+  /* Secondary colours for the AI animations: retrieval/data, pass, fail. */
+  --signal: #38bdf8;
+  --signal-soft: rgba(56, 189, 248, 0.14);
+  --ok: #34d399;
+  --bad: #f87171;
 }
 
 @media (prefers-color-scheme: light) {
@@ -39,6 +44,10 @@
     --accent-strong: #c2410c;
     --accent-soft: rgba(234, 88, 12, 0.08);
     --accent-contrast: #ffffff;
+    --signal: #0284c7;
+    --signal-soft: rgba(2, 132, 199, 0.1);
+    --ok: #059669;
+    --bad: #dc2626;
   }
 }
 
@@ -56,6 +65,10 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
   --color-accent-contrast: var(--accent-contrast);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -72,4 +85,14 @@ body {
 ::selection {
   background: var(--accent);
   color: var(--accent-contrast);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }

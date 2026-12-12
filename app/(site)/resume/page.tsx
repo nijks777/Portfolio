@@ -23,7 +23,7 @@ export default function ResumePage() {
   };
 
   return (
-    <div className="bg-bg min-h-screen pt-24 pb-20 sm:pt-28 lg:pt-32">
+    <div className="relative min-h-screen pt-24 pb-20 sm:pt-28 lg:pt-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header */}
         <motion.div
@@ -46,7 +46,7 @@ export default function ResumePage() {
             disabled={isDownloading}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast shadow-lg transition-all hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isDownloading ? (
               <>
@@ -67,7 +67,7 @@ export default function ResumePage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="bg-surface ring-border relative overflow-hidden rounded-2xl shadow-2xl ring-1"
+          className="bg-surface/80 backdrop-blur-sm ring-border relative overflow-hidden rounded-2xl ring-1"
         >
           {isLoading && (
             <div className="bg-surface-2 absolute inset-0 z-10 hidden items-center justify-center sm:flex">
@@ -103,7 +103,7 @@ export default function ResumePage() {
             <button
               onClick={handleDownloadResume}
               disabled={isDownloading}
-              className="rounded-full bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-3 text-sm font-semibold text-white shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isDownloading ? 'Downloading...' : 'Download PDF'}
             </button>

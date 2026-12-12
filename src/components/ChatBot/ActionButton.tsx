@@ -24,17 +24,14 @@ const ActionButton = ({ action }: ActionButtonProps) => {
     contact: {
       label: 'Contact Me',
       icon: '📧',
-      gradient: 'from-green-500 to-emerald-600',
     },
     'view-resume': {
       label: 'View Resume',
       icon: '📄',
-      gradient: 'from-blue-500 to-indigo-600',
     },
     projects: {
       label: 'View Projects',
       icon: '🚀',
-      gradient: 'from-purple-500 to-pink-600',
     },
   };
 
@@ -43,7 +40,7 @@ const ActionButton = ({ action }: ActionButtonProps) => {
   return (
     <motion.button
       onClick={handleClick}
-      className={`mt-3 bg-gradient-to-r px-6 py-3 ${config.gradient} flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg font-medium text-white shadow-lg transition-shadow hover:shadow-xl`}
+      className="border-border-strong text-fg-strong hover:border-accent hover:text-accent mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors"
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
     >

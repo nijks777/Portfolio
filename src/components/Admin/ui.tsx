@@ -1,6 +1,12 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 import { createPortal } from 'react-dom';
 import {
   ArrowDown,
@@ -13,6 +19,8 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { saveCollection, uploadFile } from './api';
+
+const noopSubscribe = () => () => {};
 
 export const inputClass =
   'border-border bg-bg text-fg-strong placeholder:text-muted/60 focus:border-accent focus:ring-accent/20 w-full rounded-lg border px-3 py-2 text-sm outline-none focus:ring-2';
@@ -85,8 +93,14 @@ export function TagInput({
   onChange: (value: string[]) => void;
   placeholder?: string;
 }) {
-  const [text, setText] = useState(value.join(', '));
-  useEffect(() => setText(value.join(', ')), [value]);
+  const joined = value.join(', ');
+  const [text, setText] = useState(joined);
+  const [shown, setShown] = useState(joined);
+  // Pick up changes made outside this input (e.g. a different item opened).
+  if (joined !== shown) {
+    setShown(joined);
+    setText(joined);
+  }
   return (
     <div className="space-y-2">
       <input
@@ -328,11 +342,12 @@ export function Modal({
   children: ReactNode;
   footer: ReactNode;
 }) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
+  // True only in the browser, so the portal never renders on the server.
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false
+  );
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();

@@ -75,7 +75,7 @@ export default function ContactView({
   };
 
   return (
-    <div className="bg-bg relative min-h-screen overflow-hidden pt-24 pb-16 sm:pt-28 lg:pt-32">
+    <div className="relative min-h-screen overflow-hidden pt-24 pb-16 sm:pt-28 lg:pt-32">
       {/* Decorative Elements — siblings of the content, behind it. Previously
           these sat inside the content container and pushed the page wider than
           the viewport, which produced a horizontal scrollbar. */}
@@ -119,12 +119,15 @@ export default function ContactView({
           <motion.div
             animate={floatingAnimation}
             transition={floatingTransition}
-            className="mb-6 inline-block rounded-full bg-gradient-to-r from-orange-500 to-orange-600 p-3 shadow-lg sm:p-4"
+            className="mb-6 inline-block rounded-full bg-accent p-3 shadow-lg sm:p-4"
           >
             <Mail className="h-9 w-9 text-white sm:h-12 sm:w-12" />
           </motion.div>
 
-          <h1 className="text-fg-strong mb-4 text-4xl font-bold sm:text-5xl md:text-6xl">
+          <p className="text-accent mb-3 font-mono text-xs font-medium tracking-[0.18em] uppercase">
+            Contact
+          </p>
+          <h1 className="text-fg-strong mb-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
             Let&apos;s Connect
           </h1>
 
@@ -146,7 +149,7 @@ export default function ContactView({
             <motion.div
               variants={itemVariants}
               whileHover={{ scale: 1.05, y: -5 }}
-              className="group bg-surface ring-border relative overflow-hidden rounded-2xl p-6 shadow-xl ring-1 transition-shadow hover:shadow-2xl sm:p-8"
+              className="group bg-surface/80 backdrop-blur-sm ring-border relative overflow-hidden rounded-2xl p-6 ring-1 transition-shadow hover:ring-border-strong sm:p-8"
             >
               <div className="from-accent/30 to-accent/10 absolute top-0 right-0 h-32 w-32 translate-x-8 -translate-y-8 rounded-full bg-gradient-to-br opacity-50 blur-2xl transition-all group-hover:scale-150" />
 
@@ -198,7 +201,7 @@ export default function ContactView({
             <motion.div
               variants={itemVariants}
               whileHover={{ scale: 1.05, y: -5 }}
-              className="group bg-surface ring-border relative overflow-hidden rounded-2xl p-6 shadow-xl ring-1 transition-shadow hover:shadow-2xl sm:p-8"
+              className="group bg-surface/80 backdrop-blur-sm ring-border relative overflow-hidden rounded-2xl p-6 ring-1 transition-shadow hover:ring-border-strong sm:p-8"
             >
               <div className="from-accent/30 to-accent/10 absolute top-0 right-0 h-32 w-32 translate-x-8 -translate-y-8 rounded-full bg-gradient-to-br opacity-50 blur-2xl transition-all group-hover:scale-150" />
 
@@ -206,7 +209,7 @@ export default function ContactView({
                 <motion.div
                   whileHover={{ rotate: [0, -10, 10, -10, 0] }}
                   transition={{ duration: 0.5 }}
-                  className="mb-6 inline-block rounded-full bg-gradient-to-r from-orange-500 to-orange-600 p-4 shadow-lg"
+                  className="mb-6 inline-block rounded-full bg-accent p-4 shadow-lg"
                 >
                   <Mail className="h-8 w-8 text-white" />
                 </motion.div>
@@ -222,7 +225,7 @@ export default function ContactView({
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={handleSendEmail}
-                    className="flex-1 cursor-pointer rounded-lg bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-3 text-sm font-medium text-white shadow-md transition-all hover:shadow-lg"
+                    className="flex-1 cursor-pointer rounded-lg bg-accent px-4 py-3 text-sm font-medium text-accent-contrast shadow-md transition-all hover:shadow-lg"
                   >
                     <Send className="mr-2 inline-block h-4 w-4" />
                     Send Email
@@ -232,7 +235,7 @@ export default function ContactView({
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={() => copyToClipboard(contactInfo.email, 'email')}
-                    className="bg-surface text-accent hover:bg-accent-soft cursor-pointer rounded-lg border-2 border-orange-500 px-4 py-3 transition-all"
+                    className="bg-surface text-accent hover:bg-accent-soft cursor-pointer rounded-lg border-2 border-accent px-4 py-3 transition-all"
                   >
                     {copiedField === 'email' ? (
                       <Check className="h-4 w-4" />
@@ -250,7 +253,7 @@ export default function ContactView({
             <motion.div
               variants={itemVariants}
               whileHover={{ scale: 1.05, y: -5 }}
-              className="group bg-surface ring-border relative overflow-hidden rounded-2xl p-6 shadow-xl ring-1 transition-shadow hover:shadow-2xl sm:p-8"
+              className="group bg-surface/80 backdrop-blur-sm ring-border relative overflow-hidden rounded-2xl p-6 ring-1 transition-shadow hover:ring-border-strong sm:p-8"
             >
               <div className="absolute top-0 right-0 h-32 w-32 translate-x-8 -translate-y-8 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 opacity-50 blur-2xl transition-all group-hover:scale-150" />
 

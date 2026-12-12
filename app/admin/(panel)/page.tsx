@@ -8,6 +8,7 @@ import {
   UserRound,
 } from 'lucide-react';
 import { resumeInfo } from '@/lib/content/media';
+import { chatEnabled } from '@/lib/chat/enabled';
 import { DATA_DIR } from '@/lib/content/paths';
 import {
   getCertificates,
@@ -64,6 +65,17 @@ export default async function AdminHome() {
             <p className="text-muted mt-1 text-sm">{text}</p>
           </Link>
         ))}
+      </div>
+      <div className="bg-surface ring-border rounded-2xl p-5 ring-1">
+        <h2 className="text-fg-strong font-semibold">AI assistant</h2>
+        <p className="text-muted mt-1 text-sm">
+          {chatEnabled()
+            ? 'On. Visitors can type their own questions, answered from your profile, projects, timeline, certificates and resume.'
+            : 'Off. Visitors only see the suggested questions. To turn it on, set ANTHROPIC_API_KEY in the server environment and restart the app.'}
+        </p>
+        <p className="text-muted mt-2 text-xs">
+          The key lives only in the server environment, never in this portal or the content folder.
+        </p>
       </div>
       <p className="text-muted text-xs">
         Content folder on this server: <code className="text-fg">{DATA_DIR}</code>

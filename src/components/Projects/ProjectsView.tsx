@@ -103,7 +103,7 @@ export default function ProjectsView({
   };
 
   return (
-    <div className="bg-bg min-h-screen pt-24 pb-16 sm:pt-28 lg:pt-32">
+    <div className="relative min-h-screen pt-24 pb-16 sm:pt-28 lg:pt-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
@@ -112,7 +112,10 @@ export default function ProjectsView({
           transition={{ duration: 0.6 }}
           className="mb-12 text-center"
         >
-          <h1 className="text-fg-strong mb-4 text-4xl font-bold sm:text-5xl md:text-6xl">
+          <p className="text-accent mb-3 font-mono text-xs font-medium tracking-[0.18em] uppercase">
+            Work
+          </p>
+          <h1 className="text-fg-strong mb-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
             My Projects
           </h1>
           <p className="text-muted mx-auto max-w-2xl text-base sm:text-lg">
@@ -135,7 +138,7 @@ export default function ProjectsView({
               placeholder="Search by project name, tech stack, or section..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="border-border bg-surface text-fg-strong w-full rounded-full border-2 py-4 pr-6 pl-12 shadow-lg transition-all focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none"
+              className="border-border bg-surface text-fg-strong w-full rounded-full border-2 py-4 pr-6 pl-12 shadow-lg transition-all focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none"
             />
           </div>
         </motion.div>
@@ -227,7 +230,7 @@ function ProjectCard({
       whileHover={{ y: -8 }}
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
-      className="group bg-surface ring-border relative overflow-hidden rounded-2xl shadow-xl ring-1 transition-all hover:shadow-2xl"
+      className="group bg-surface/80 backdrop-blur-sm ring-border relative overflow-hidden rounded-2xl ring-1 transition-all hover:ring-border-strong"
     >
       {/* Tech Stack Badge */}
       <div className="absolute top-4 right-4 z-10">
@@ -289,7 +292,7 @@ function ProjectCard({
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-full bg-orange-500 px-3 py-1 text-xs font-medium text-white"
+                className="rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-contrast"
               >
                 {tech}
               </span>
@@ -355,7 +358,7 @@ function ProjectCard({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/btn flex min-w-[7.5rem] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-orange-500 to-orange-600 px-3 py-2.5 text-sm font-medium text-white shadow-md transition-all hover:scale-105 hover:shadow-lg"
+                className="group/btn flex min-w-[7.5rem] flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg bg-accent px-3 py-2.5 text-sm font-medium text-accent-contrast shadow-md transition-all hover:scale-105 hover:shadow-lg"
               >
                 <ExternalLink className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                 Live Link
