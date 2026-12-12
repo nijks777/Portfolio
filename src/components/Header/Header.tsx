@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 import NavMenu from './NavMenu';
 import MobileMenu from './MobileMenu';
 
-export default function Header() {
+export default function Header({ name }: { name: string }) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -43,7 +43,7 @@ export default function Header() {
             className="text-fg-strong relative block text-base font-bold tracking-tight whitespace-nowrap transition-all sm:text-lg lg:text-xl"
           >
             <span className="relative inline-block">
-              JALAJ SHARMA
+              {name.toUpperCase()}
               <span className="absolute -bottom-0.5 left-0 h-0.5 w-0 bg-gradient-to-r from-orange-500 to-orange-600 transition-all duration-300 group-hover:w-full" />
             </span>
           </motion.span>

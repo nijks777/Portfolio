@@ -1,0 +1,195 @@
+{
+  "sections": [
+    {
+      "id": "sigma-staffing",
+      "name": "Sigma Staffing Projects",
+      "description": "Products I build and maintain as a Software Developer at Sigma Staffing Solutions",
+      "wide": true
+    },
+    {
+      "id": "ai",
+      "name": "AI Projects"
+    },
+    {
+      "id": "games",
+      "name": "Games"
+    },
+    {
+      "id": "small",
+      "name": "Small Projects"
+    }
+  ],
+  "projects": [
+    {
+      "id": "processpulse",
+      "name": "ProcessPulse",
+      "description": "Complete HRMS platform serving 20+ clients. I own the product and built the payroll engine, leave management, and onsite attendance checking systems end to end.",
+      "techStack": [
+        "FastAPI",
+        "Python",
+        "PostgreSQL",
+        ".NET",
+        "React",
+        "VPS Hosting",
+        "System Design"
+      ],
+      "sectionId": "sigma-staffing",
+      "webUrl": "https://processpulse.co.in",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.processpulse.hrms",
+      "appStoreUrl": "https://apps.apple.com/in/app/process-pulse/id6758504592"
+    },
+    {
+      "id": "job24",
+      "name": "Job24",
+      "description": "Job portal built from scratch, designed to scale, with granular role-based permissioning across recruiters, employers and candidates.",
+      "techStack": [
+        "FastAPI",
+        "Python",
+        "PostgreSQL",
+        "RBAC",
+        "System Design",
+        "VPS Hosting"
+      ],
+      "sectionId": "sigma-staffing",
+      "webUrl": "https://job24.co.in",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.sigmastaffing.job24",
+      "appStoreUrl": "https://apps.apple.com/in/app/job24/id6762269245"
+    },
+    {
+      "id": "hire-me",
+      "name": "Hire-Me",
+      "description": "AI-powered job application platform with intelligent matching and resume optimization",
+      "techStack": [
+        "Next.js",
+        "FastAPI",
+        "LangChain",
+        "LangGraph",
+        "LangSmith",
+        "MCP",
+        "JWT",
+        "PostgreSQL"
+      ],
+      "sectionId": "ai",
+      "githubUrl": "https://github.com/nijks777/Hire-Me",
+      "liveUrl": "https://hire-me-gules-nine.vercel.app/"
+    },
+    {
+      "id": "ai-itenary",
+      "name": "TravelMind - AI Itinerary Creator",
+      "description": "Smart trip planner that creates personalized travel itineraries using AI",
+      "techStack": [
+        "Next.js",
+        "OpenAI API",
+        "Google Places API"
+      ],
+      "sectionId": "ai",
+      "githubUrl": "https://github.com/nijks777/AI-Itenary-Creator",
+      "liveUrl": "https://ai-itenary-creator.vercel.app"
+    },
+    {
+      "id": "jksai",
+      "name": "Test Your Self",
+      "description": "Self-testing application with AI-powered question generation and assessment",
+      "techStack": [
+        "Next.js",
+        "JavaScript",
+        "Supabase (PostgreSQL)",
+        "VAPI",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "sectionId": "ai",
+      "githubUrl": "https://github.com/nijks777/JKSAI",
+      "liveUrl": "https://jksai.vercel.app"
+    },
+    {
+      "id": "movie-rag",
+      "name": "Movie RAG",
+      "description": "RAG-based movie recommendation system with intelligent search and personalized suggestions",
+      "techStack": [
+        "LangChain",
+        "LangGraph",
+        "FastAPI",
+        "LangSmith",
+        "RAG",
+        "Pinecone",
+        "TMDB API"
+      ],
+      "sectionId": "ai",
+      "githubUrl": "https://github.com/nijks777/Movie_Rag",
+      "liveUrl": "https://movie-rag-mu.vercel.app"
+    },
+    {
+      "id": "sudoku",
+      "name": "Sudoku",
+      "description": "Single player and multiplayer Sudoku game with real-time gameplay",
+      "techStack": [
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "Socket.IO",
+        "MongoDB",
+        "Redis"
+      ],
+      "sectionId": "games",
+      "githubUrl": "https://github.com/nijks777/sudoku",
+      "liveUrl": "https://sudokufrontend1.vercel.app"
+    },
+    {
+      "id": "todo",
+      "name": "TODO",
+      "description": "Modern task management app with clean UI and intuitive features",
+      "techStack": [
+        "JavaScript",
+        "React",
+        "CSS",
+        "LocalStorage"
+      ],
+      "sectionId": "small",
+      "githubUrl": "https://github.com/nijks777/TODO",
+      "liveUrl": "https://todo-green-seven-42.vercel.app"
+    },
+    {
+      "id": "tinylink",
+      "name": "TinyLink",
+      "description": "URL shortener service with analytics and custom short links",
+      "techStack": [
+        "TypeScript",
+        "Next.js",
+        "PostgreSQL",
+        "Prisma"
+      ],
+      "sectionId": "small",
+      "githubUrl": "https://github.com/nijks777/TinyLink",
+      "liveUrl": "https://tiny-link-psi-ten.vercel.app"
+    },
+    {
+      "id": "shirt-three",
+      "name": "Shirt Three",
+      "description": "3D shirt customizer with real-time preview and design tools",
+      "techStack": [
+        "JavaScript",
+        "Three.js",
+        "React",
+        "WebGL"
+      ],
+      "sectionId": "small",
+      "githubUrl": "https://github.com/nijks777/Shirt_Three",
+      "liveUrl": "https://shirt-three-seven.vercel.app"
+    },
+    {
+      "id": "notes-app",
+      "name": "Notes App",
+      "description": "Simple and elegant note-taking application with markdown support",
+      "techStack": [
+        "JavaScript",
+        "React",
+        "Markdown",
+        "LocalStorage"
+      ],
+      "sectionId": "small",
+      "githubUrl": "https://github.com/nijks777/Notes_app",
+      "liveUrl": "https://notes-app-nijks777.vercel.app"
+    }
+  ]
+}

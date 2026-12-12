@@ -13,6 +13,7 @@ import {
   GraduationCap,
 } from 'lucide-react';
 import EmailModal from '@/components/EmailModal';
+import { downloadResume } from '@/lib/download-resume';
 
 interface NavLink {
   href: string;
@@ -58,28 +59,7 @@ export default function NavMenu() {
     try {
       setIsDownloading(true);
 
-      const response = await fetch('/api/resume/download');
-
-      if (!response.ok) {
-        throw new Error('Failed to download resume');
-      }
-
-      // Get the blob from the response
-      const blob = await response.blob();
-
-      // Create a temporary URL for the blob
-      const url = window.URL.createObjectURL(blob);
-
-      // Create a temporary anchor element and trigger download
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'Jalaj_Sharma_Resume.pdf';
-      document.body.appendChild(link);
-      link.click();
-
-      // Cleanup
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
+      await downloadResume();
 
       // Close the dropdown after successful download
       setShowResumeButtons(false);

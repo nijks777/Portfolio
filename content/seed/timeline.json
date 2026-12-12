@@ -1,0 +1,61 @@
+{
+  "events": [
+    {
+      "id": "born",
+      "year": "2001",
+      "title": "Born in Kanpur",
+      "description": "I was born on 7th July 2001 in Kanpur, Uttar Pradesh.",
+      "image": "/assets/images/Kanpur.jpg"
+    },
+    {
+      "id": "kindergarten",
+      "year": "2004",
+      "title": "Started Education in Kindergarten",
+      "description": "Started my educational journey at Rose Buds Kindergarten.",
+      "image": "/assets/images/Rose Buds.jpeg"
+    },
+    {
+      "id": "vstcs",
+      "year": "2007",
+      "title": "Joined VSTCS School",
+      "description": "Joined VSTCS in 1st class, beginning my formal schooling.",
+      "image": "/assets/images/vstcs.jpeg"
+    },
+    {
+      "id": "class-10",
+      "year": "2017",
+      "title": "Completed 10th Class",
+      "description": "Completed 10th class with 87.4% from VSTCS, marking an important milestone in my academic journey.",
+      "image": "/assets/images/vstcs.jpeg"
+    },
+    {
+      "id": "class-12",
+      "year": "2019",
+      "title": "Completed 12th Class",
+      "description": "Completed 12th class with 89.75% from VSTCS, preparing for higher education.",
+      "image": "/assets/images/vstcs12.jpg"
+    },
+    {
+      "id": "btech",
+      "year": "2020-2024",
+      "title": "Bachelor of Technology in Computer Science",
+      "description": "Completed my Bachelor of Technology in Computer Science from KIET Group of Institutions.",
+      "image": "/assets/images/Kiet.jpeg"
+    },
+    {
+      "id": "tech-mahindra",
+      "year": "2024 - 2025",
+      "title": "Associate Developer at Tech Mahindra",
+      "description": "Spent 1 year 10 months at Tech Mahindra, from February 2024 to December 2025. Worked across FastAPI and ASP.NET MVC applications, built WhatsApp chatbots, and started working on generative AI features in production systems.",
+      "image": "/assets/images/techm.jpeg"
+    },
+    {
+      "id": "sigma-staffing",
+      "year": "2026 - Present",
+      "title": "Software Developer at Sigma Staffing Solutions",
+      "description": "Joined Sigma Staffing Solutions in January 2026 as a Software Developer. I own and extend ProcessPulse, their HRMS platform serving 20+ clients, where I built the payroll engine, the leave management system and the onsite attendance checking system end to end. I also built Job24, their job portal, from scratch — designed to scale, with granular role-based permissioning. I ship these applications end to end: building the features, hosting them, and setting up the Ubuntu/Linux VPS infrastructure they run on.",
+      "image": "/assets/images/sigma-staffing.jpg",
+      "imageFit": "contain"
+    }
+  ]
+}

@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
-import Header from '@/components/Header';
-import ChatBot from '@/components/ChatBot';
+import { getProfile } from '@/lib/content/store';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -14,11 +13,13 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
-export const metadata: Metadata = {
-  title: 'Jalaj Sharma - Portfolio',
-  description:
-    'Software Developer with 2 years 6 months of experience building applications at scale — scalable systems, APIs and AI-powered products.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const profile = await getProfile();
+  return {
+    title: profile.seo.title,
+    description: profile.seo.description,
+  };
+}
 
 export default function RootLayout({
   children,
@@ -30,9 +31,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} bg-bg text-fg font-sans antialiased`}
       >
-        <Header />
-        <main>{children}</main>
-        <ChatBot />
+        {children}
       </body>
     </html>
   );
