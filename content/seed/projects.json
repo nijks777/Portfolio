@@ -1,15 +1,15 @@
 {
   "sections": [
     {
-      "id": "featured-ai",
-      "name": "Featured AI Products",
-      "description": "Live AI products I designed and shipped end to end",
+      "id": "sigma-staffing",
+      "name": "Built and run in production",
+      "description": "Products I build and maintain at Sigma Staffing Solutions, used by real clients every day.",
       "wide": true
     },
     {
-      "id": "sigma-staffing",
-      "name": "Sigma Staffing Projects",
-      "description": "Products I build and maintain as a Software Developer at Sigma Staffing Solutions",
+      "id": "featured-ai",
+      "name": "Personal AI projects",
+      "description": "AI products I designed and built end to end on my own, as internal projects outside my day job.",
       "wide": true
     },
     {

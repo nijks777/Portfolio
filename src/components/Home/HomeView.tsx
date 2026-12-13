@@ -20,6 +20,7 @@ import type {
   FocusData,
   Profile,
   Project,
+  ProjectSection,
   TimelineEvent,
 } from '@/lib/content/types';
 
@@ -43,7 +44,7 @@ export default function HomeView({
   profile: Profile;
   experience: string;
   focus: FocusData;
-  featured: Project[];
+  featured: { section: ProjectSection | null; projects: Project[] }[];
   recent: TimelineEvent[];
   stats: { projects: number; certificates: number };
 }) {
@@ -245,20 +246,27 @@ export default function HomeView({
           </section>
         )}
 
-        {/* Selected work */}
-        {featured.length > 0 && (
-          <section>
+        {/* Selected work: one group per featured section (production work
+            first, then personal projects, as ordered in the admin). */}
+        {featured.map((group, gi) => (
+          <section key={group.section?.id ?? 'featured'}>
             <div className="flex flex-wrap items-end justify-between gap-4">
-              <SectionHeading eyebrow="Selected work" title="Things I've built and run in production" />
-              <Link
-                href="/projects"
-                className="text-accent inline-flex items-center gap-1 text-sm font-semibold hover:underline"
-              >
-                All projects <ArrowRight className="h-4 w-4" />
-              </Link>
+              <SectionHeading
+                eyebrow={gi === 0 ? 'Selected work' : undefined}
+                title={group.section?.name ?? 'Selected work'}
+                lead={group.section?.description}
+              />
+              {gi === 0 && (
+                <Link
+                  href="/projects"
+                  className="text-accent inline-flex items-center gap-1 text-sm font-semibold hover:underline"
+                >
+                  All projects <ArrowRight className="h-4 w-4" />
+                </Link>
+              )}
             </div>
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
-              {featured.map((project, i) => {
+            <div className="mt-8 grid gap-5 md:grid-cols-2">
+              {group.projects.map((project, i) => {
                 const href = primaryLink(project);
                 return (
                   <motion.article
@@ -315,7 +323,7 @@ export default function HomeView({
               })}
             </div>
           </section>
-        )}
+        ))}
 
         {/* Experience */}
         {recent.length > 0 && (

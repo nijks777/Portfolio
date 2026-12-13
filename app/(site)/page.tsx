@@ -7,6 +7,7 @@ import {
   getTimeline,
 } from '@/lib/content/store';
 import { getExperienceDuration } from '@/lib/experience';
+import type { Project, ProjectSection } from '@/lib/content/types';
 
 // Read content on every request so admin edits show without a redeploy.
 export const dynamic = 'force-dynamic';
@@ -20,20 +21,30 @@ export default async function Home() {
     getFocus(),
   ]);
 
-  // Projects in "featured" (wide) sections lead the home page; if none are
-  // marked, the first few projects are used instead.
-  const featuredSections = new Set(
-    projects.sections.filter((s) => s.wide).map((s) => s.id)
-  );
-  let featured = projects.projects.filter((p) => featuredSections.has(p.sectionId));
-  if (!featured.length) featured = projects.projects;
+  // Each "featured" (wide) section gets its own group on the home page, in
+  // section order and under the section's own name, so production work and
+  // personal projects stay clearly apart. With none marked, the first few
+  // projects show as one untitled group.
+  let featured: { section: ProjectSection | null; projects: Project[] }[] =
+    projects.sections
+    .filter((s) => s.wide)
+    .map((section) => ({
+      section,
+      projects: projects.projects
+        .filter((p) => p.sectionId === section.id)
+        .slice(0, 4),
+    }))
+    .filter((g) => g.projects.length > 0);
+  if (!featured.length) {
+    featured = [{ section: null, projects: projects.projects.slice(0, 4) }];
+  }
 
   return (
     <HomeView
       profile={profile}
       experience={getExperienceDuration(profile.careerStartDate)}
       focus={focus}
-      featured={featured.slice(0, 4)}
+      featured={featured}
       recent={timeline.events.slice(-3).reverse()}
       stats={{
         projects: projects.projects.length,
