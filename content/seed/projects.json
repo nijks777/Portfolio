@@ -1,6 +1,12 @@
 {
   "sections": [
     {
+      "id": "featured-ai",
+      "name": "Featured AI Products",
+      "description": "Live AI products I designed and shipped end to end",
+      "wide": true
+    },
+    {
       "id": "sigma-staffing",
       "name": "Sigma Staffing Projects",
       "description": "Products I build and maintain as a Software Developer at Sigma Staffing Solutions",
@@ -21,17 +27,49 @@
   ],
   "projects": [
     {
-      "id": "processpulse",
-      "name": "ProcessPulse",
-      "description": "Complete HRMS platform serving 20+ clients. I own the product and built the payroll engine, leave management, and onsite attendance checking systems end to end.",
+      "id": "carering",
+      "name": "CareRing: AI Voice Receptionist",
+      "description": "An AI voice receptionist for hospitals that books, cancels and looks up appointments in English, Hindi and Hinglish, with caller verification, API keys and an MCP server for integrations. Voice turn latency cut from 3 to 5 seconds down to 0.55 seconds.",
       "techStack": [
         "FastAPI",
-        "Python",
         "PostgreSQL",
-        ".NET",
-        "React",
-        "VPS Hosting",
-        "System Design"
+        "LangGraph",
+        "LiveKit",
+        "Vapi",
+        "MCP",
+        "Next.js"
+      ],
+      "sectionId": "featured-ai",
+      "githubUrl": "https://github.com/nijks777/carering",
+      "liveUrl": "https://carering.tech/"
+    },
+    {
+      "id": "hirevoice",
+      "name": "HireVoice: AI Hiring Assessments",
+      "description": "An AI hiring-assessment platform that generates tests, runs live voice interviews and grades candidates into hire reports, with a public REST API and an embeddable widget. Built on 4 guarded LangGraph pipelines with signed webhooks and tenant isolation covered by 266 automated tests.",
+      "techStack": [
+        "FastAPI",
+        "PostgreSQL",
+        "LangGraph",
+        "LangSmith",
+        "Next.js"
+      ],
+      "sectionId": "featured-ai",
+      "githubUrl": "https://github.com/nijks777/Hirevoice",
+      "liveUrl": "https://hirevoice.sindhipandit.in/"
+    },
+    {
+      "id": "processpulse",
+      "name": "ProcessPulse",
+      "description": "HRMS platform serving 20+ clients and 10,000+ users. I own the payroll engine end to end (salary structures, CTC calculator, IPSF tax declarations with TDS matching ClearTax), moved payroll runs and bulk jobs to background workers, and automated 15 recurring HR processes, including stakeholder reports.",
+      "techStack": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "AWS S3",
+        "Background workers",
+        "Multi-tenancy"
       ],
       "sectionId": "sigma-staffing",
       "webUrl": "https://processpulse.co.in",

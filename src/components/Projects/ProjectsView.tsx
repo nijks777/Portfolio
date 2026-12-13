@@ -104,22 +104,22 @@ export default function ProjectsView({
   };
 
   return (
-    <div className="relative min-h-screen pt-24 pb-16 sm:pt-28 lg:pt-32">
+    <div className="relative min-h-screen pt-20 pb-16 sm:pt-24 lg:pt-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-12 text-center"
+          className="mb-6 text-center sm:mb-8"
         >
-          <p className="text-accent mb-3 font-mono text-xs font-medium tracking-[0.18em] uppercase">
+          <p className="text-accent mb-2 font-mono text-xs font-medium tracking-[0.18em] uppercase">
             Work
           </p>
-          <h1 className="text-fg-strong mb-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+          <h1 className="text-fg-strong mb-2 text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
             My Projects
           </h1>
-          <p className="text-muted mx-auto max-w-2xl text-base sm:text-lg">
+          <p className="text-muted mx-auto max-w-2xl text-sm sm:text-base">
             Explore my portfolio of web applications, AI projects, games, and
             more
           </p>
@@ -130,7 +130,7 @@ export default function ProjectsView({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6 }}
-          className="mx-auto mb-12 max-w-2xl"
+          className="mx-auto mb-8 max-w-2xl sm:mb-10"
         >
           <div className="relative">
             <Search className="text-muted absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2" />
@@ -139,13 +139,13 @@ export default function ProjectsView({
               placeholder="Search by project name, tech stack, or section..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="border-border bg-surface text-fg-strong w-full rounded-full border-2 py-4 pr-6 pl-12 shadow-lg transition-all focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none"
+              className="border-border bg-surface text-fg-strong w-full rounded-full border-2 py-3 pr-6 pl-12 shadow-lg transition-all focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none"
             />
           </div>
         </motion.div>
 
         {/* Projects by Section */}
-        <div className="space-y-16">
+        <div className="space-y-12 sm:space-y-16">
           {groupedProjects.map(({ section, items }) => {
             if (items.length === 0) return null;
 
@@ -159,8 +159,8 @@ export default function ProjectsView({
                 animate="visible"
                 variants={containerVariants}
               >
-                <div className="mb-6 sm:mb-8">
-                  <h2 className="text-fg-strong text-2xl font-bold sm:text-3xl">
+                <div className="mb-4 sm:mb-6">
+                  <h2 className="text-fg-strong text-xl font-bold sm:text-2xl">
                     {section.name}
                   </h2>
                   {section.description && (
@@ -251,7 +251,7 @@ function ProjectCard({
       {/* Project cover: real screenshot when one exists, generated art otherwise */}
       <div
         className={cn(
-          'relative h-44 w-full overflow-hidden sm:h-48',
+          'relative h-36 w-full overflow-hidden sm:h-40',
           !project.image && `bg-gradient-to-br ${cover.gradient}`
         )}
       >

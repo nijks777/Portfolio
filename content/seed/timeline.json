@@ -46,14 +46,14 @@
       "id": "tech-mahindra",
       "year": "2024 - 2025",
       "title": "Associate Developer at Tech Mahindra",
-      "description": "Spent 1 year 10 months at Tech Mahindra, from February 2024 to December 2025. Worked across FastAPI and ASP.NET MVC applications, built WhatsApp chatbots, and started working on generative AI features in production systems.",
+      "description": "Associate Developer from February 2024 to December 2025. Built a real-time AI interview service on FastAPI, WebSockets and LiveKit running 50+ concurrent interviews in 10+ languages, two WhatsApp chatbots with RAG, and an LLM-powered hiring platform. Led a team of 4 and deployed 3+ apps to Azure and VPS.",
       "image": "/assets/images/techm.jpeg"
     },
     {
       "id": "sigma-staffing",
       "year": "2026 - Present",
       "title": "Software Developer at Sigma Staffing Solutions",
-      "description": "Joined Sigma Staffing Solutions in January 2026 as a Software Developer. I own and extend ProcessPulse, their HRMS platform serving 20+ clients, where I built the payroll engine, the leave management system and the onsite attendance checking system end to end. I also built Job24, their job portal, from scratch — designed to scale, with granular role-based permissioning. I ship these applications end to end: building the features, hosting them, and setting up the Ubuntu/Linux VPS infrastructure they run on.",
+      "description": "Joined in January 2026. I own the payroll engine of ProcessPulse, an HRMS serving 20+ clients and 10,000+ users, moved heavy jobs to background workers, cut API latency 58% with a Redis caching layer, and automated 15 recurring HR processes. I also launched Job24, a job portal built from scratch that onboarded 1,000+ candidates.",
       "image": "/assets/images/sigma-staffing.jpg",
       "imageFit": "contain"
     }

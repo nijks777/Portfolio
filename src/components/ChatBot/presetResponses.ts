@@ -2,51 +2,48 @@ export const presetResponses: Record<string, { content: string; action?: string 
   "Tell me about Jalaj's experience": {
     content: `💼 **Professional Experience**
 
-Jalaj is a **Software Developer** with **2 years 6 months** of professional experience building applications that run at scale.
+Jalaj is a **Software Developer** with **{experience}** of professional experience building applications that run at scale.
 
 **🏢 Sigma Staffing Solutions** — *Software Developer*
 *January 2026 – Present*
 
-Owns **ProcessPulse**, their HRMS platform serving **20+ clients** — built the payroll engine, leave management and onsite attendance checking systems end to end. Also built **Job24**, their job portal, from scratch with granular role-based permissioning and designed to scale. Ships everything end to end, including hosting and the Ubuntu/Linux VPS infrastructure.
+Owns **ProcessPulse**, an HRMS serving **20+ clients and 10,000+ users**. Built its payroll engine end to end (salary structures, CTC calculator, IPSF tax declarations with TDS matching ClearTax), moved payroll runs and bulk jobs to background workers, and automated 15 recurring HR processes, including scheduled reports to stakeholders. Also launched **Job24**, a job portal built from scratch that onboarded 1,000+ candidates.
 
 **🏢 Tech Mahindra** — *Associate Developer*
-*February 2024 – December 2025 (1 year 10 months)*
+*February 2024 – December 2025*
 
-Worked across FastAPI and ASP.NET MVC applications, built WhatsApp chatbots, and delivered generative AI features in production.
+Built a real-time AI interview service (FastAPI, WebSockets, LiveKit) running 50+ concurrent interviews in 10+ languages, two WhatsApp chatbots with RAG, and an LLM-powered hiring platform. Led a team of 4 and deployed 3+ apps to Azure and VPS.
 
 **Key Areas of Work:**
 
-🚀 **FastAPI & Python** - Designing high-performance APIs
+🚀 **Python & FastAPI** - High-performance APIs and background workers
 
-🏗️ **Scalable System Design** - Architecting systems built to handle scale
+🗄️ **PostgreSQL & Redis** - Query tuning, caching and multi-tenant data
 
-🌐 **.NET / ASP.NET MVC** - Enterprise web applications
+🏗️ **System Design** - Multi-tenant SaaS built to scale
 
-🐧 **VPS & Cloud Infrastructure** - Hosting on Ubuntu/Linux servers
+🐧 **Cloud & DevOps** - AWS, Azure, Docker, Linux VPS and CI/CD
 
-🤖 **GenAI & Agentic AI** - Next-gen AI-powered applications`,
+🤖 **Gen AI & Agentic AI** - LangGraph agents, RAG, voice AI and MCP`,
   },
 
   "What are his technical skills?": {
     content: `⚡ **Technical Skills**
 
-**🔧 Backend**
-FastAPI • Python • .NET / ASP.NET • Flask • RESTful API Development
+**🔧 Languages & Frameworks**
+Python • FastAPI • Next.js • REST APIs • ASP.NET Core
 
 **🗄️ Databases**
-PostgreSQL • MS SQL • MongoDB
+PostgreSQL • Redis • MS SQL • MongoDB
 
-**🏗️ Architecture**
-Backend Principles • System Design • HLD • LLD • Scalable Systems
+**🏗️ System Design**
+HLD • LLD • Microservices • Multi-tenancy
 
-**🐧 Infrastructure & Deployment**
-VPS Hosting (Ubuntu/Linux) • Docker • Microsoft Azure • AWS • GitHub
+**🐧 Cloud & DevOps**
+AWS (EC2, S3) • Azure • Docker • Linux (Ubuntu) • Git • CI/CD • Nginx
 
-**🤖 AI & ML**
-GenAI • Agentic AI • LangChain • LangGraph • LangSmith • RAG • MCP
-
-**💻 Languages**
-Python • C# • Java • JavaScript`,
+**🤖 AI**
+LLMs • Generative AI • Agentic AI • RAG • MCP • Guardrails • LangChain • LangGraph`,
   },
 
   "Can I see his resume?": {
@@ -82,11 +79,15 @@ These achievements demonstrate his commitment to innovation, research, and deliv
   "What projects has Jalaj built?": {
     content: `🚀 **Projects Portfolio**
 
-**Professional work at Sigma Staffing Solutions:**
+**Highlights:**
 
-📊 **ProcessPulse** — HRMS platform serving 20+ clients, with payroll, leave management and onsite attendance. Available on web, Play Store and App Store.
+📞 **CareRing** — AI voice receptionist for hospitals that books, cancels and looks up appointments in English, Hindi and Hinglish.
 
-💼 **Job24** — job portal built from scratch, scalable, with granular role-based permissioning.
+🎙️ **HireVoice** — AI hiring-assessment platform that generates tests, runs live voice interviews and grades candidates.
+
+📊 **ProcessPulse** — HRMS serving 20+ clients and 10,000+ users, with payroll, tax declarations and automated HR workflows.
+
+💼 **Job24** — job portal built from scratch, onboarding 1,000+ candidates.
 
 **Plus personal projects** across AI/RAG systems, games and web apps.
 

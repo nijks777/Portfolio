@@ -10,6 +10,7 @@ export default async function AboutPage() {
     <AboutView
       intro={profile.aboutIntro}
       experience={getExperienceDuration(profile.careerStartDate)}
+      highlights={profile.aboutHighlights ?? []}
       events={timeline.events}
     />
   );

@@ -23,20 +23,20 @@ export default function ResumePage() {
   };
 
   return (
-    <div className="relative min-h-screen pt-24 pb-20 sm:pt-28 lg:pt-32">
+    <div className="relative min-h-screen pt-20 pb-8 sm:pt-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-8 flex flex-col items-center justify-between gap-4 sm:flex-row"
+          className="mb-4 flex flex-col items-center justify-between gap-3 sm:flex-row"
         >
           <div>
-            <h1 className="text-fg-strong text-3xl font-bold sm:text-4xl">
+            <h1 className="text-fg-strong text-2xl font-bold sm:text-3xl">
               My <span className="text-accent">Resume</span>
             </h1>
-            <p className="text-muted mt-2 text-sm sm:text-base">
+            <p className="text-muted mt-1 text-sm">
               View and download my professional resume
             </p>
           </div>
@@ -46,7 +46,7 @@ export default function ResumePage() {
             disabled={isDownloading}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-contrast shadow-lg transition-all hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-contrast shadow-lg transition-all hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isDownloading ? (
               <>
@@ -82,7 +82,7 @@ export default function ResumePage() {
               embed is desktop-only and small screens get a download prompt. */}
           <iframe
             src="/api/resume/view"
-            className="hidden h-[calc(100dvh-240px)] min-h-[520px] w-full sm:block"
+            className="hidden h-[calc(100dvh-15rem)] min-h-[400px] w-full sm:block"
             onLoad={() => setIsLoading(false)}
             title="Resume"
           />
@@ -115,7 +115,7 @@ export default function ResumePage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-muted mt-6 text-center text-sm"
+          className="text-muted mt-3 text-center text-sm"
         >
           Having trouble viewing?{' '}
           <button

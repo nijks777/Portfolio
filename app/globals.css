@@ -9,24 +9,30 @@
  * rather than raw Tailwind greys, so both modes stay in sync automatically.
  */
 :root {
-  --bg: #0a0c10;
-  --surface: #12161d;
-  --surface-2: #171c25;
-  --surface-hover: #1c222c;
-  --border: #242b36;
-  --border-strong: #333c4a;
-  --fg: #e7eaf0;
+  /* Deep navy rather than near-black, so the page reads as colour, not void. */
+  --bg: #0d1322;
+  --surface: #151d30;
+  --surface-2: #1a2338;
+  --surface-hover: #212b43;
+  --border: #2a3550;
+  --border-strong: #3b4868;
+  --fg: #e8ecf4;
   --fg-strong: #ffffff;
-  --muted: #8d97a7;
+  /* Brighter than before so secondary text stays readable on the navy. */
+  --muted: #a7b1c6;
   --accent: #f97316;
   --accent-strong: #fb8a3c;
-  --accent-soft: rgba(249, 115, 22, 0.12);
-  --accent-contrast: #0a0c10;
+  --accent-soft: rgba(249, 115, 22, 0.14);
+  --accent-contrast: #0d1322;
   /* Secondary colours for the AI animations: retrieval/data, pass, fail. */
   --signal: #38bdf8;
-  --signal-soft: rgba(56, 189, 248, 0.14);
+  --signal-soft: rgba(56, 189, 248, 0.16);
   --ok: #34d399;
   --bad: #f87171;
+  /* Soft colour washes painted behind everything (see body below). */
+  --glow-a: rgba(249, 115, 22, 0.14);
+  --glow-b: rgba(56, 189, 248, 0.14);
+  --glow-c: rgba(139, 92, 246, 0.1);
 }
 
 @media (prefers-color-scheme: light) {
@@ -48,6 +54,9 @@
     --signal-soft: rgba(2, 132, 199, 0.1);
     --ok: #059669;
     --bad: #dc2626;
+    --glow-a: rgba(234, 88, 12, 0.08);
+    --glow-b: rgba(2, 132, 199, 0.08);
+    --glow-c: rgba(124, 58, 237, 0.06);
   }
 }
 
@@ -75,7 +84,12 @@
 }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60rem 40rem at 85% -10%, var(--glow-b), transparent 60%),
+    radial-gradient(50rem 36rem at -10% 30%, var(--glow-a), transparent 60%),
+    radial-gradient(48rem 40rem at 70% 110%, var(--glow-c), transparent 60%);
+  background-attachment: fixed;
   color: var(--fg);
   /* Previously hard-coded to Arial, which silently overrode the Geist fonts
      loaded in layout.tsx. */

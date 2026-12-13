@@ -21,6 +21,8 @@ export interface Profile {
   heroIntro: string;
   /** Intro under the About page heading. Same mini-markup as heroIntro. */
   aboutIntro: string;
+  /** Short "at a glance" facts on the About page, e.g. Now / Education. */
+  aboutHighlights?: { label: string; value: string }[];
   skills: string[];
   availability: { show: boolean; text: string };
   socials: { github?: string; linkedin?: string };

@@ -6,8 +6,10 @@ export default function SectionHeading({
   title,
   lead,
   as: Tag = 'h2',
+  id,
   className,
 }: {
+  id?: string;
   eyebrow?: string;
   title: string;
   lead?: string;
@@ -23,6 +25,7 @@ export default function SectionHeading({
         </p>
       )}
       <Tag
+        id={id}
         className={cn(
           'text-fg-strong font-bold tracking-tight',
           Tag === 'h1' ? 'text-3xl sm:text-4xl lg:text-5xl' : 'text-2xl sm:text-3xl lg:text-4xl'

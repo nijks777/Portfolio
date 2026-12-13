@@ -174,6 +174,15 @@ export function validateProfile(input: unknown): Profile {
     careerStartDate,
     heroIntro: text(o.heroIntro, 'Landing page intro', 2000),
     aboutIntro: text(o.aboutIntro, 'About page intro', 2000),
+    aboutHighlights: arr(o.aboutHighlights ?? [], 'About highlights', 12).map(
+      (raw, i) => {
+        const h = obj(raw, `Highlight #${i + 1}`);
+        return {
+          label: text(h.label, `Highlight #${i + 1} label`, 40),
+          value: text(h.value, `Highlight #${i + 1} text`, 160),
+        };
+      }
+    ),
     skills: tags(o.skills, 'Skills'),
     availability: {
       show: availability.show === true,
