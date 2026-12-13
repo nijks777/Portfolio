@@ -48,7 +48,13 @@ export default function HomeView({
   stats: { projects: number; certificates: number };
 }) {
   const statItems = [
-    { value: experience, label: 'professional experience' },
+    // Short form so it fits a narrow stat column on phones: "2y 10m".
+    {
+      value: experience
+        .replace(/ years?/, 'y')
+        .replace(/ months?/, 'm'),
+      label: 'experience',
+    },
     { value: String(stats.projects), label: 'projects shipped' },
     { value: String(stats.certificates), label: 'certifications' },
   ].filter((s) => s.value && s.value !== '0');
@@ -63,14 +69,13 @@ export default function HomeView({
               {/* Phones and tablets: the photo sits beside the name. */}
               <motion.div
                 variants={fadeUp}
-                className="border-accent/40 relative h-24 w-24 shrink-0 overflow-hidden rounded-full border-2 sm:h-32 sm:w-32 lg:hidden"
+                className="border-accent/40 relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border-2 sm:h-32 sm:w-32 lg:hidden"
               >
                 <Image
                   src={profile.photo}
                   alt={profile.name}
                   unoptimized={skipImageOptimizer(profile.photo)}
                   fill
-                  priority
                   sizes="128px"
                   className="object-cover object-top"
                 />
@@ -79,7 +84,7 @@ export default function HomeView({
                 {profile.availability.show && profile.availability.text && (
                   <motion.p
                     variants={fadeUp}
-                    className="border-border bg-surface/70 text-fg mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur-sm sm:mb-5 sm:text-sm"
+                    className="border-border bg-surface/90 text-fg mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium sm:mb-5 sm:text-sm"
                   >
                     <span className="relative flex h-2 w-2">
                       <span className="bg-ok absolute inline-flex h-full w-full rounded-full opacity-60 motion-safe:animate-ping" />
@@ -90,7 +95,7 @@ export default function HomeView({
                 )}
                 <motion.h1
                   variants={fadeUp}
-                  className="text-fg-strong text-3xl leading-[1.05] font-bold tracking-tight sm:text-5xl xl:text-6xl"
+                  className="text-fg-strong text-3xl leading-[1.05] font-bold tracking-tight sm:text-5xl xl:text-6xl [@media(max-height:700px)]:xl:text-5xl"
                 >
                   {profile.name}
                 </motion.h1>
@@ -110,7 +115,7 @@ export default function HomeView({
               <RichText text={profile.heroIntro} experience={experience} />
             </motion.p>
 
-            <motion.div variants={fadeUp} className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
+            <motion.div variants={fadeUp} className="mt-5 flex flex-wrap items-center gap-3 sm:mt-8">
               <Link
                 href="/projects"
                 className="group bg-accent text-accent-contrast hover:bg-accent-strong focus-visible:outline-accent inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-6 sm:py-3"
@@ -121,12 +126,14 @@ export default function HomeView({
               <button
                 type="button"
                 onClick={() => downloadResume().catch(() => (window.location.href = '/resume'))}
-                className="border-border-strong bg-surface/70 text-fg-strong hover:border-accent hover:text-accent focus-visible:outline-accent inline-flex cursor-pointer items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold backdrop-blur-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-6 sm:py-3"
+                className="border-border-strong bg-surface/90 text-fg-strong hover:border-accent hover:text-accent focus-visible:outline-accent inline-flex cursor-pointer items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-6 sm:py-3"
               >
                 <Download className="h-4 w-4" />
                 Resume
               </button>
-              <div className="flex items-center gap-1">
+              {/* Phones get these on the Contact page; hiding them keeps the
+                  hero on one screen. */}
+              <div className="hidden items-center gap-1 sm:flex">
                 {profile.socials.github && (
                   <a
                     href={profile.socials.github}
@@ -164,12 +171,12 @@ export default function HomeView({
             {statItems.length > 0 && (
               <motion.dl
                 variants={fadeUp}
-                className="border-border mt-6 grid max-w-xl grid-cols-3 gap-4 border-t pt-4 sm:mt-8 sm:pt-6"
+                className="border-border mt-5 grid max-w-xl grid-cols-3 gap-4 border-t pt-3 sm:mt-8 sm:pt-6"
               >
                 {statItems.map((s) => (
                   <div key={s.label} className="flex flex-col">
                     <dt className="text-muted order-2 text-xs sm:text-sm">{s.label}</dt>
-                    <dd className="text-fg-strong order-1 text-base font-semibold sm:text-2xl">
+                    <dd className="text-fg-strong order-1 text-lg font-semibold whitespace-nowrap sm:text-2xl">
                       {s.value}
                     </dd>
                   </div>
@@ -184,31 +191,32 @@ export default function HomeView({
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="relative hidden justify-self-center lg:block"
+            className="relative hidden w-full lg:block"
           >
+            <div className="relative mx-auto aspect-square w-full max-w-[min(28rem,calc(100svh-12rem))] min-w-56">
             <div className="bg-accent/20 absolute -inset-8 rounded-full blur-3xl" />
             <div className="bg-signal/15 absolute -right-10 -bottom-10 h-40 w-40 rounded-full blur-3xl" />
             {/* A slowly turning ring of nodes, echoing the network behind. */}
             <svg
               aria-hidden="true"
               viewBox="0 0 100 100"
-              className="text-border-strong pointer-events-none absolute -inset-6 h-[calc(100%+3rem)] w-[calc(100%+3rem)] motion-safe:animate-[spin_60s_linear_infinite]"
+              className="text-border-strong pointer-events-none absolute -inset-5 h-[calc(100%+2.5rem)] w-[calc(100%+2.5rem)] motion-safe:animate-[spin_60s_linear_infinite]"
             >
               <circle cx="50" cy="50" r="49" fill="none" stroke="currentColor" strokeWidth="0.25" strokeDasharray="1 2" />
               <circle cx="50" cy="1" r="1.2" className="fill-accent" />
               <circle cx="92" cy="74" r="1" className="fill-signal" />
               <circle cx="8" cy="74" r="0.9" className="fill-accent" />
             </svg>
-            <div className="border-border-strong bg-surface relative aspect-square h-[min(28rem,calc(100svh-12rem))] min-h-64 overflow-hidden rounded-[2rem] border">
+            <div className="border-border-strong bg-surface relative aspect-square w-full overflow-hidden rounded-[2rem] border">
               <Image
                 src={profile.photo}
                 alt={profile.name}
                 unoptimized={skipImageOptimizer(profile.photo)}
                 fill
-                priority
                 sizes="448px"
                 className="object-cover object-top"
               />
+            </div>
             </div>
           </motion.div>
         </div>
@@ -228,7 +236,7 @@ export default function HomeView({
               {profile.skills.map((skill) => (
                 <li
                   key={skill}
-                  className="border-border bg-surface/70 text-fg rounded-full border px-3.5 py-1.5 text-sm backdrop-blur-sm"
+                  className="border-border bg-surface/90 text-fg rounded-full border px-3.5 py-1.5 text-sm"
                 >
                   {skill}
                 </li>

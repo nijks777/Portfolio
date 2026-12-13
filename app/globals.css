@@ -46,8 +46,10 @@
     --fg: #0f172a;
     --fg-strong: #020617;
     --muted: #64748b;
-    --accent: #ea580c;
-    --accent-strong: #c2410c;
+    /* Darker than orange-600 so white text on it, and it on white, pass
+       WCAG AA (5.2:1). */
+    --accent: #c2410c;
+    --accent-strong: #9a3412;
     --accent-soft: rgba(234, 88, 12, 0.08);
     --accent-contrast: #ffffff;
     --signal: #0284c7;

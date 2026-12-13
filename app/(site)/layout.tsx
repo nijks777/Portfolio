@@ -2,6 +2,7 @@ import Header from '@/components/Header';
 import NeuralBackground from '@/components/Background/NeuralBackground';
 import AmbientDemos from '@/components/Background/AmbientDemos';
 import ChatBot from '@/components/ChatBot';
+import ReducedMotion from '@/components/ReducedMotion';
 import { getFocus, getProfile } from '@/lib/content/store';
 import { chatEnabled } from '@/lib/chat/enabled';
 import { getExperienceDuration } from '@/lib/experience';
@@ -17,7 +18,7 @@ export default async function SiteLayout({
     .filter((t) => !t.hidden)
     .map(({ kind, title }) => ({ kind, title }));
   return (
-    <>
+    <ReducedMotion>
       <NeuralBackground />
       <AmbientDemos topics={topics} />
       <Header name={profile.name} />
@@ -27,6 +28,6 @@ export default async function SiteLayout({
         experience={getExperienceDuration(profile.careerStartDate)}
         aiEnabled={chatEnabled()}
       />
-    </>
+    </ReducedMotion>
   );
 }

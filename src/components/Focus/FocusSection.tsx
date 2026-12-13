@@ -30,7 +30,7 @@ export default function FocusSection({ focus }: { focus: FocusData }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-10%' }}
             transition={{ duration: 0.4, delay: (i % 3) * 0.06 }}
-            className="border-border bg-surface/70 rounded-xl border p-4 backdrop-blur-sm"
+            className="border-border bg-surface/90 rounded-xl border p-4"
           >
             <p className="text-fg-strong flex items-center gap-2 text-sm font-semibold">
               <Sparkles className="text-signal h-3.5 w-3.5 shrink-0" aria-hidden="true" />

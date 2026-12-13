@@ -14,17 +14,19 @@ import type { FocusKind } from '@/lib/content/types';
  * read. Which topics run comes from the "Learning" collection in the admin.
  */
 
-type Slot = { className: string; offset: number };
+type Slot = { className: string; offset: number; minWidth: number };
 
+/**
+ * Tiles sit near the screen edges. Only those whose minimum width fits are
+ * mounted, so hidden tiles cost no timers. The container below also fades
+ * out the middle of the screen, where the text is.
+ */
 const SLOTS: Slot[] = [
-  // Phones and up
-  { className: 'top-[14%] -right-16 sm:right-[2%]', offset: 0 },
-  { className: 'bottom-[6%] -left-16 sm:left-[3%]', offset: 3 },
-  // Tablets and up
-  { className: 'hidden md:block top-[30%] left-[1.5%]', offset: 1 },
-  { className: 'hidden md:block bottom-[18%] right-[2.5%]', offset: 4 },
-  // Wide screens only
-  { className: 'hidden xl:block top-[62%] left-[38%]', offset: 2 },
+  { className: 'top-[14%] -right-16 sm:right-[2%]', offset: 0, minWidth: 0 },
+  { className: 'bottom-[6%] -left-16 sm:left-[3%]', offset: 3, minWidth: 0 },
+  // Only where the side gutters are wide enough to hold a tile.
+  { className: 'top-[30%] left-[1.5%]', offset: 1, minWidth: 1536 },
+  { className: 'bottom-[18%] right-[2.5%]', offset: 4, minWidth: 1536 },
 ];
 
 const CYCLE_MS = 9000;
@@ -37,11 +39,20 @@ export default function AmbientDemos({
   const reduced = useReducedMotion();
   const [cycle, setCycle] = useState(0);
   const [hidden, setHidden] = useState(false);
+  // Null until mounted: the server can't know the screen width or the
+  // reduced-motion setting, so rendering nothing there avoids a mismatch.
+  const [width, setWidth] = useState<number | null>(null);
 
   useEffect(() => {
     const onVisibility = () => setHidden(document.hidden);
+    const onResize = () => setWidth(window.innerWidth);
+    onResize();
     document.addEventListener('visibilitychange', onVisibility);
-    return () => document.removeEventListener('visibilitychange', onVisibility);
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('resize', onResize);
+    };
   }, []);
 
   useEffect(() => {
@@ -51,15 +62,16 @@ export default function AmbientDemos({
   }, [reduced, hidden]);
 
   const usable = topics.filter((t) => DEMOS[t.kind]);
-  if (!usable.length) return null;
+  if (!usable.length || width === null) return null;
+  const slots = SLOTS.filter((slot) => width >= slot.minWidth);
   const still = Boolean(reduced) || hidden;
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden [mask-image:radial-gradient(ellipse_65%_60%_at_50%_45%,transparent_55%,black_90%)]"
     >
-      {SLOTS.map((slot, i) => {
+      {slots.map((slot, i) => {
         const topic = usable[(slot.offset + cycle) % usable.length];
         const Demo = DEMOS[topic.kind];
         return (

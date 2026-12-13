@@ -216,7 +216,7 @@ export default function AboutView({
   const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
   return (
-    <div className="relative min-h-screen pt-24 pb-20 sm:pt-28">
+    <div className="relative min-h-screen pt-20 pb-20 sm:pt-24 lg:pt-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header: intro and quick facts, all visible on first load. */}
         <motion.div
@@ -261,7 +261,7 @@ export default function AboutView({
         {/* Timeline Container */}
         <div ref={containerRef} className="relative">
           {/* Vertical Line - Background (Mobile: left side, Desktop: center) */}
-          <div className="bg-border-strong absolute top-0 left-8 h-full w-0.5 -translate-x-1/2 rounded-full md:left-1/2 md:w-1" />
+          <div className="bg-muted/50 absolute top-0 left-8 h-full w-0.5 -translate-x-1/2 rounded-full md:left-1/2 md:w-1" />
 
           {/* Vertical Line - Animated Progress */}
           <motion.div

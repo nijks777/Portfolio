@@ -35,7 +35,7 @@ export default function ContactView({
       title: 'Phone',
       value: contactInfo.phone,
       icon: Phone,
-      iconClass: 'bg-emerald-500/15 text-emerald-400',
+      iconClass: 'bg-ok/15 text-ok',
       action: { label: 'Call now', icon: Phone, href: `tel:${contactInfo.phone}` },
       copy: contactInfo.phone,
     },
@@ -106,7 +106,7 @@ export default function ContactView({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.1 + i * 0.08 }}
-              className="border-border bg-surface/90 hover:border-border-strong flex flex-col rounded-2xl border p-4 shadow-lg shadow-black/10 backdrop-blur-sm transition-colors sm:p-5"
+              className="border-border bg-surface/90 hover:border-border-strong flex flex-col rounded-2xl border p-4 shadow-lg shadow-black/10 transition-colors sm:p-5"
             >
               <div className="flex items-center gap-3">
                 <span

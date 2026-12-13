@@ -23,7 +23,7 @@ export default function ResumePage() {
   };
 
   return (
-    <div className="relative min-h-screen pt-20 pb-8 sm:pt-24">
+    <div className="relative min-h-screen pt-20 pb-8 sm:pt-24 lg:pt-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header */}
         <motion.div
@@ -82,7 +82,7 @@ export default function ResumePage() {
               embed is desktop-only and small screens get a download prompt. */}
           <iframe
             src="/api/resume/view"
-            className="hidden h-[calc(100dvh-15rem)] min-h-[400px] w-full sm:block"
+            className="hidden h-[calc(100dvh-16rem)] min-h-[400px] w-full sm:block"
             onLoad={() => setIsLoading(false)}
             title="Resume"
           />

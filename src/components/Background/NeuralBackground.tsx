@@ -82,6 +82,7 @@ export default function NeuralBackground() {
     let frame = 0;
     let running = true;
     let lastAutoFire = 0;
+    let lastFrame = 0;
 
     const linkDistance = () => (width < 640 ? 120 : 165);
 
@@ -96,7 +97,7 @@ export default function NeuralBackground() {
     });
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       // Phones change the height as the address bar slides away; keep the
       // existing network then instead of rebuilding it mid-scroll.
       const sameWidth = width === window.innerWidth && nodes.length > 0;
@@ -162,12 +163,17 @@ export default function NeuralBackground() {
       const { accent, signal, base } = colors;
 
       // Links between nodes.
+      const max2 = max * max;
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d > max) continue;
+          const dx = a.x - b.x;
+          if (dx > max || dx < -max) continue;
+          const dy = a.y - b.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 > max2) continue;
+          const d = Math.sqrt(d2);
           const mx = (a.x + b.x) / 2;
           const my = (a.y + b.y) / 2;
           const near = pointer.active
@@ -253,6 +259,10 @@ export default function NeuralBackground() {
 
     const step = (now: number) => {
       if (!running) return;
+      // Scale motion by elapsed time so 120 Hz screens don't run twice as
+      // fast; capped so a long pause doesn't make everything jump.
+      const dt = lastFrame ? Math.min((now - lastFrame) / 16.7, 3) : 1;
+      lastFrame = now;
       for (const n of nodes) {
         // The pointer gently pulls nearby nodes towards it.
         if (pointer.active) {
@@ -260,8 +270,8 @@ export default function NeuralBackground() {
           const dy = pointer.y - n.y;
           const d = Math.hypot(dx, dy);
           if (d < 200 && d > 30) {
-            n.vx += (dx / d) * 0.006;
-            n.vy += (dy / d) * 0.006;
+            n.vx += (dx / d) * 0.006 * dt;
+            n.vy += (dy / d) * 0.006 * dt;
           }
         }
         // Keep speeds calm.
@@ -269,18 +279,18 @@ export default function NeuralBackground() {
           n.vx *= 0.96;
           n.vy *= 0.96;
         }
-        n.x += n.vx;
-        n.y += n.vy;
+        n.x += n.vx * dt;
+        n.y += n.vy * dt;
         if (n.x < -20) n.x = width + 20;
         if (n.x > width + 20) n.x = -20;
         if (n.y < -20) n.y = height + 20;
         if (n.y > height + 20) n.y = -20;
-        n.glow = Math.max(0, n.glow - 0.012);
+        n.glow = Math.max(0, n.glow - 0.012 * dt);
       }
 
       const arrived: Packet[] = [];
       packets = packets.filter((p) => {
-        p.t += 0.035;
+        p.t += 0.035 * dt;
         if (p.t >= 1) {
           arrived.push(p);
           return false;
@@ -290,7 +300,7 @@ export default function NeuralBackground() {
       for (const p of arrived) fire(p.to, p.hops, p.from);
 
       for (let i = rings.length - 1; i >= 0; i--) {
-        rings[i].r += 5;
+        rings[i].r += 5 * dt;
         if (rings[i].r > 420) rings.splice(i, 1);
       }
 
@@ -306,6 +316,7 @@ export default function NeuralBackground() {
 
     const start = () => {
       cancelAnimationFrame(frame);
+      lastFrame = 0;
       running = !reduced.matches && !document.hidden;
       if (running) frame = requestAnimationFrame(step);
       else draw();
@@ -322,16 +333,19 @@ export default function NeuralBackground() {
       pointer.active = false;
       if (!running) draw();
     };
-    const onClick = (e: PointerEvent) => {
-      // Ignore clicks on links, buttons, form fields and dialogs.
+    // A "click" (not pointerdown) so a touch that starts a scroll doesn't
+    // fire. Clicks on controls, on content, or that end a text selection
+    // are left alone; only empty background starts a signal.
+    const onClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       if (
         target?.closest(
-          'a, button, input, textarea, select, label, [role="dialog"]'
+          'a, button, input, textarea, select, label, [role="dialog"], article, li, p, h1, h2, h3, dl, img, [data-no-neuron]'
         )
       ) {
         return;
       }
+      if (window.getSelection()?.toString()) return;
       if (reduced.matches) return;
       const { clientX: x, clientY: y } = e;
       rings.push({ x, y, r: 0 });
@@ -354,7 +368,7 @@ export default function NeuralBackground() {
     start();
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', onMove, { passive: true });
-    window.addEventListener('pointerdown', onClick, { passive: true });
+    window.addEventListener('click', onClick, { passive: true });
     document.addEventListener('pointerleave', onLeave);
     window.addEventListener('blur', onLeave);
     document.addEventListener('visibilitychange', start);
@@ -366,7 +380,7 @@ export default function NeuralBackground() {
       cancelAnimationFrame(frame);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerdown', onClick);
+      window.removeEventListener('click', onClick);
       document.removeEventListener('pointerleave', onLeave);
       window.removeEventListener('blur', onLeave);
       document.removeEventListener('visibilitychange', start);
