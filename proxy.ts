@@ -15,7 +15,11 @@ export function proxy(req: NextRequest) {
   const adminHost = process.env.ADMIN_HOST?.trim().toLowerCase().split(':')[0];
   if (!adminHost) return NextResponse.next();
 
-  const host = (req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? '')
+  const host = (
+    req.headers.get('x-forwarded-host') ??
+    req.headers.get('host') ??
+    ''
+  )
     .split(',')[0]
     .trim()
     .toLowerCase()
@@ -25,10 +29,18 @@ export function proxy(req: NextRequest) {
 
   if (host === adminHost) {
     if (isAdminPath) return NextResponse.next();
-    const url = req.nextUrl.clone();
-    url.pathname = '/admin';
-    url.search = '';
-    return NextResponse.redirect(url);
+    // Build the target from the visitor's host: behind a reverse proxy,
+    // req.nextUrl carries the app's internal host (e.g. localhost:3000).
+    const proto =
+      req.headers.get('x-forwarded-proto')?.split(',')[0].trim() ||
+      req.nextUrl.protocol.replace(':', '');
+    const visibleHost =
+      req.headers.get('x-forwarded-host')?.split(',')[0].trim() ||
+      req.headers.get('host') ||
+      req.nextUrl.host;
+    return NextResponse.redirect(
+      new URL('/admin', `${proto}://${visibleHost}`)
+    );
   }
 
   if (isAdminPath) {

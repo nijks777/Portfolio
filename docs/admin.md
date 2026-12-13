@@ -78,6 +78,10 @@ The password itself is never stored anywhere.
 
 ## Running it
 
+For the Docker setup on the shared Hostinger VPS, follow
+[deploy-vps.md](deploy-vps.md). The steps below are for a plain Node server.
+
+
 ```bash
 npm install
 npm run build

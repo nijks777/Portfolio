@@ -39,7 +39,8 @@ the portal.
 
 Production: `npm run build && npm run start`. Setup for a server, the admin
 subdomain, HTTPS, backups and every environment variable is in
-[docs/admin.md](docs/admin.md).
+[docs/admin.md](docs/admin.md); the Docker setup for the Hostinger VPS is in
+[docs/deploy-vps.md](docs/deploy-vps.md).
 
 ## Project structure
 
