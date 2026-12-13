@@ -1,0 +1,33 @@
+# Portfolio on the shared VPS. No nginx of its own: the VPS's edge nginx
+# (CareCall's, which owns ports 80/443 and TLS) reaches this app over the
+# dedicated Docker network `portfolio-edge`, using deploy/nginx/portfolio.conf
+# copied to /opt/edge/sites/. Nothing is published on the host.
+#
+# The image is built on GitHub (.github/workflows/docker.yml); the server only
+# pulls it. Full steps: docs/deploy-vps.md.
+#
+#   cd /opt/portfolio
+#   docker compose pull && docker compose up -d
+
+name: portfolio
+
+services:
+  # Unique service name: Compose makes it a DNS name on every network it
+  # joins, and portfolio-edge also holds the edge nginx.
+  portfolio-web:
+    image: ${PORTFOLIO_IMAGE:-ghcr.io/nijks777/portfolio:latest}
+    env_file: ./portfolio.env # secrets; created by hand on the server, never in git
+    environment:
+      DATA_DIR: /data
+    volumes:
+      # Live content, uploads and backups. Outside the image and the repo, so
+      # pulling a new image never touches them. Back this folder up.
+      - ./data:/data
+    expose: ['3000'] # reachable only on the Docker networks below
+    networks: [default, portfolio-edge]
+    mem_limit: 512m # the VPS has 4 GB shared by several projects
+    restart: unless-stopped
+
+networks:
+  portfolio-edge:
+    external: true # created once by hand: docker network create portfolio-edge
