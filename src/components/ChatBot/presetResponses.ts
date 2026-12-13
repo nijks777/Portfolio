@@ -79,15 +79,17 @@ These achievements demonstrate his commitment to innovation, research, and deliv
   "What projects has Jalaj built?": {
     content: `🚀 **Projects Portfolio**
 
-**Highlights:**
-
-📞 **CareRing** — AI voice receptionist for hospitals that books, cancels and looks up appointments in English, Hindi and Hinglish.
-
-🎙️ **HireVoice** — AI hiring-assessment platform that generates tests, runs live voice interviews and grades candidates.
+**In production at Sigma Staffing Solutions:**
 
 📊 **ProcessPulse** — HRMS serving 20+ clients and 10,000+ users, with payroll, tax declarations and automated HR workflows.
 
 💼 **Job24** — job portal built from scratch, onboarding 1,000+ candidates.
+
+**Personal AI projects:**
+
+📞 **CareRing** — AI voice receptionist for hospitals that books, cancels and looks up appointments in English, Hindi and Hinglish.
+
+🎙️ **HireVoice** — AI hiring-assessment platform that generates tests, runs live voice interviews and grades candidates.
 
 **Plus personal projects** across AI/RAG systems, games and web apps.
 
