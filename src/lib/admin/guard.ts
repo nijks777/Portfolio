@@ -22,12 +22,27 @@ function onAdminHost(h: Headers) {
   return requestHost(h).split(':')[0] === adminHost.split(':')[0];
 }
 
+/**
+ * The visitor's address, for the login lockout and the chat limits.
+ *
+ * Visitors can send any X-Forwarded-For they like, so its first entry can't
+ * be trusted. Instead we read X-Real-IP, which the reverse proxy overwrites
+ * with the real connecting address (nginx: proxy_set_header X-Real-IP
+ * $remote_addr). CLIENT_IP_HEADER can name a different header set by your
+ * proxy or host (e.g. cf-connecting-ip behind Cloudflare). As a fallback we
+ * take the last X-Forwarded-For entry, which is the one the nearest proxy
+ * appended. Keep the app bound to 127.0.0.1 so nobody can skip the proxy.
+ */
 export function clientIp(h: Headers) {
-  return (
-    h.get('x-forwarded-for')?.split(',')[0].trim() ||
-    h.get('x-real-ip') ||
-    'unknown'
-  );
+  const header = (process.env.CLIENT_IP_HEADER || 'x-real-ip').toLowerCase();
+  const fromProxy = h.get(header)?.split(',')[0].trim();
+  if (fromProxy) return fromProxy;
+  const chain = h
+    .get('x-forwarded-for')
+    ?.split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return chain?.length ? chain[chain.length - 1] : 'unknown';
 }
 
 export async function isAdmin() {
@@ -73,7 +88,10 @@ export async function guardAdminApi(
     }
   }
   if (requireSession && !(await isAdmin())) {
-    return NextResponse.json({ error: 'Please sign in again' }, { status: 401 });
+    return NextResponse.json(
+      { error: 'Please sign in again' },
+      { status: 401 }
+    );
   }
   return null;
 }

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import Image from 'next/image';
+import { skipImageOptimizer } from '@/lib/images';
 import { cn } from '@/lib/utils';
 import type { Project, ProjectSection } from '@/lib/content/types';
 
@@ -258,7 +259,7 @@ function ProjectCard({
           <Image
             src={project.image}
             alt={`${project.name} screenshot`}
-            unoptimized={project.image.startsWith('/api/media/')}
+            unoptimized={skipImageOptimizer(project.image)}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover"

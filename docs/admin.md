@@ -42,6 +42,7 @@ environment settings) in production. Never commit real values.
 | `ANTHROPIC_API_KEY` | no | Turns on free-text questions in the "Ask about me" chat. Without it the chat only offers its suggested questions. |
 | `CHAT_LIMIT_PER_IP` | no | Questions per visitor per 10 minutes (default 20). |
 | `CHAT_DAILY_LIMIT` | no | Questions per day across all visitors (default 300). |
+| `CLIENT_IP_HEADER` | no | Header your proxy sets to the visitor's real address (default `x-real-ip`). Set it to `cf-connecting-ip` if Cloudflare sits in front. |
 
 The portal is disabled (login returns an error) until `ADMIN_USERNAME`, a
 password and a 32+ character `ADMIN_SESSION_SECRET` are all set.
@@ -62,7 +63,14 @@ The password itself is never stored anywhere.
   `ADMIN_SESSION_SECRET`, valid for 12 hours. In production it is marked
   `Secure`, so **the admin site must be served over HTTPS**.
 - Login attempts are slowed and locked out for a while after 5 failures from
-  the same address.
+  the same address. The address comes from the `X-Real-IP` header that your
+  reverse proxy sets (see the nginx example), never from the visitor's own
+  `X-Forwarded-For`, so it can't be faked to dodge the lockout or the chat
+  limits. Keep the app listening on 127.0.0.1 so nobody can reach it without
+  going through the proxy.
+- Next's image optimizer has no remote hosts allowed, so the server never
+  fetches images from other sites. Uploaded and linked images are shown as
+  they are.
 - Every admin write checks that the request's `Origin` matches the host.
 - Uploads are limited to images (JPG, PNG, WebP, GIF, up to 5 MB) and PDF
   resumes (up to 10 MB), checked by their first bytes, not the file name.
@@ -73,10 +81,10 @@ The password itself is never stored anywhere.
 ```bash
 npm install
 npm run build
-npm run start          # listens on port 3000 (PORT=xxxx to change)
+npm run start -- -H 127.0.0.1   # port 3000, reachable only through nginx
 ```
 
-With pm2: `pm2 start npm --name portfolio -- start`, then `pm2 save`.
+With pm2: `pm2 start npm --name portfolio -- start -- -H 127.0.0.1`, then `pm2 save`.
 Restart after changing environment variables.
 
 ## Pointing admin.<your-domain> at it
@@ -96,6 +104,7 @@ This step is done on your DNS provider and server; nothing in the repo does it.
        proxy_pass http://127.0.0.1:3000;
        proxy_set_header Host $host;
        proxy_set_header X-Forwarded-Host $host;
+       proxy_set_header X-Real-IP $remote_addr;   # used for login and chat limits
        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
        proxy_set_header X-Forwarded-Proto $scheme;
      }

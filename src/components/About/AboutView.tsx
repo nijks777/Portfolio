@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
+import { skipImageOptimizer } from '@/lib/images';
 import { cn } from '@/lib/utils';
 import RichText from '@/components/RichText';
 import type { TimelineEvent } from '@/lib/content/types';
@@ -59,7 +60,7 @@ function TimelineItem({ event, side }: { event: TimelineEvent; side: Side }) {
                 <Image
                   src={event.image}
                   alt={event.title}
-                  unoptimized={event.image.startsWith('/api/media/')}
+                  unoptimized={skipImageOptimizer(event.image)}
                   width={400}
                   height={250}
                   className={cn(
@@ -141,7 +142,7 @@ function TimelineItem({ event, side }: { event: TimelineEvent; side: Side }) {
                 <Image
                   src={event.image}
                   alt={event.title}
-                  unoptimized={event.image.startsWith('/api/media/')}
+                  unoptimized={skipImageOptimizer(event.image)}
                   width={400}
                   height={250}
                   className={cn(
@@ -175,7 +176,7 @@ function TimelineItem({ event, side }: { event: TimelineEvent; side: Side }) {
               <Image
                 src={event.image}
                 alt={event.title}
-                unoptimized={event.image.startsWith('/api/media/')}
+                unoptimized={skipImageOptimizer(event.image)}
                 width={400}
                 height={250}
                 className={cn(

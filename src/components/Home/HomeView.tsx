@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { skipImageOptimizer } from '@/lib/images';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -26,10 +27,6 @@ const fadeUp = {
   hidden: { opacity: 0, y: 18 },
   show: { opacity: 1, y: 0 },
 };
-
-function isMedia(src?: string) {
-  return Boolean(src?.startsWith('/api/media/'));
-}
 
 function primaryLink(p: Project) {
   return p.liveUrl ?? p.webUrl ?? p.playStoreUrl ?? p.appStoreUrl ?? p.githubUrl;
@@ -179,7 +176,7 @@ export default function HomeView({
                 <Image
                   src={profile.photo}
                   alt={profile.name}
-                  unoptimized={isMedia(profile.photo)}
+                  unoptimized={skipImageOptimizer(profile.photo)}
                   fill
                   priority
                   sizes="(max-width: 640px) 260px, (max-width: 1024px) 320px, 400px"
@@ -248,7 +245,7 @@ export default function HomeView({
                           src={project.image}
                           alt={project.name}
                           fill
-                          unoptimized={isMedia(project.image)}
+                          unoptimized={skipImageOptimizer(project.image)}
                           sizes="(max-width: 768px) 100vw, 560px"
                           className="object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-[1.03]"
                         />
