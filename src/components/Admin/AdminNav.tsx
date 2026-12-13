@@ -11,7 +11,7 @@ export const ADMIN_LINKS = [
   { href: '/admin/profile', label: 'Profile' },
   { href: '/admin/projects', label: 'Projects' },
   { href: '/admin/timeline', label: 'Career timeline' },
-  { href: '/admin/focus', label: 'AI focus' },
+  { href: '/admin/focus', label: 'Learning' },
   { href: '/admin/learnings', label: 'Certificates' },
   { href: '/admin/resume', label: 'Resume' },
 ];

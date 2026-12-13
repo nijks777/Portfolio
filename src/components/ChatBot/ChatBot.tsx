@@ -10,6 +10,8 @@ import { presetResponses } from './presetResponses';
 interface ChatBotProps {
   /** First name shown in the chat header. */
   ownerName: string;
+  /** Live experience, e.g. "2 years 10 months", for the written answers. */
+  experience: string;
   /** True when the server has an AI key, so free-text questions work. */
   aiEnabled: boolean;
 }
@@ -17,7 +19,7 @@ interface ChatBotProps {
 const newId = () =>
   `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
-const ChatBot = ({ ownerName, aiEnabled }: ChatBotProps) => {
+const ChatBot = ({ ownerName, experience, aiEnabled }: ChatBotProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isTyping, setIsTyping] = useState(false);
@@ -47,7 +49,11 @@ const ChatBot = ({ ownerName, aiEnabled }: ChatBotProps) => {
     setMessages(history);
     setIsTyping(true);
 
-    const preset = presetResponses[content];
+    const found = presetResponses[content];
+    const preset = found && {
+      ...found,
+      content: found.content.replaceAll('{experience}', experience),
+    };
     const action = preset?.action as Message['action'];
 
     // Without an AI key the widget answers only the preset questions.

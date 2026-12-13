@@ -3,18 +3,49 @@
   "role": "Software Developer / AI Developer",
   "photo": "/assets/images/jalaj_image.jpeg",
   "careerStartDate": "2024-02-05",
-  "heroIntro": "Software Developer with {experience} of professional experience building applications that run at scale. Currently at **Sigma Staffing Solutions**, where I own **ProcessPulse**, an HRMS platform serving 20+ clients — I built its payroll, leave and onsite attendance systems — and built **Job24**, their job portal, from scratch with granular permissioning. I ship end to end: FastAPI, Python and PostgreSQL through to hosting on Ubuntu/Linux VPS infrastructure. I also build next-gen AI-powered applications with GenAI and agentic AI.",
-  "aboutIntro": "I'm a Software Developer with {experience} of professional experience, currently at Sigma Staffing Solutions. I've worked on applications running at scale, designed scalable systems, and built next-gen AI-powered applications.",
+  "heroIntro": "Software Developer with {experience} of professional experience building applications that run at scale. Currently at **Sigma Staffing Solutions**, where I own **ProcessPulse**, an HRMS serving **20+ clients** and **10,000+ users**, and built its payroll, IPSF tax declarations and scheduled jobs that send reports to stakeholders. I ship end to end, and I've also built **gen AI powered applications** with agentic AI use cases.",
+  "aboutIntro": "I'm a Software Developer with {experience} of professional experience. Today I'm at **Sigma Staffing Solutions**, where I own the payroll engine and performance work on **ProcessPulse**, an HRMS serving 10,000+ users. Before that I spent nearly two years at **Tech Mahindra**, building a real-time AI interview service and leading a team of 4. I enjoy backend systems that stay fast under load, and AI products that do real work: voice agents, RAG and LangGraph pipelines.",
+  "aboutHighlights": [
+    {
+      "label": "Now",
+      "value": "Software Developer at Sigma Staffing Solutions"
+    },
+    {
+      "label": "Before",
+      "value": "Associate Developer at Tech Mahindra"
+    },
+    {
+      "label": "Scale",
+      "value": "10,000+ HRMS users, 50+ live AI interviews at once"
+    },
+    {
+      "label": "Education",
+      "value": "B.Tech CSE, KIET Group of Institutions (CGPA 8.02)"
+    },
+    {
+      "label": "Research",
+      "value": "IEEE paper on machine-learning stress detection"
+    },
+    {
+      "label": "Recognition",
+      "value": "3 consecutive Pat on the Back awards"
+    }
+  ],
   "skills": [
-    "FastAPI",
     "Python",
+    "FastAPI",
     "PostgreSQL",
-    ".NET",
-    "VPS Hosting (Ubuntu/Linux)",
-    "Backend Principles",
-    "System Design",
-    "GenAI",
-    "Agentic AI"
+    "Redis",
+    "Next.js",
+    "LangGraph",
+    "LangChain",
+    "RAG",
+    "MCP",
+    "Agentic AI",
+    "Docker",
+    "AWS",
+    "Azure",
+    "System Design"
   ],
   "availability": {
     "show": true,
@@ -32,6 +63,6 @@
   "resumeFileName": "Jalaj_Sharma_Resume.pdf",
   "seo": {
     "title": "Jalaj Sharma - Portfolio",
-    "description": "Software Developer with 2 years 6 months of experience building applications at scale — scalable systems, APIs and AI-powered products."
+    "description": "Software Developer with {experience} of experience building applications at scale: a multi-tenant HRMS, fast APIs and AI products like voice agents and LangGraph pipelines."
   }
 }

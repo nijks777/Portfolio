@@ -48,7 +48,8 @@ All portfolio content (profile, projects and sections, career timeline, certific
 **The header is `fixed` and `<main>` has no top padding**, so every page must clear it itself. Two coupled constants:
 
 - `Header.tsx` pins the nav to `h-16 sm:h-20`. `MobileMenu.tsx` anchors its backdrop and panel to `top-16 sm:top-20`. Change one and you must change the other, or the mobile menu detaches from the header.
-- Each page carries its own `pt-24 sm:pt-28 lg:pt-32` (the landing page uses more, `pt-28 sm:pt-36 lg:pt-40`, because its hero is vertically centred). A new route with no top padding will render underneath the header.
+- Each page carries its own `pt-20 sm:pt-24 lg:pt-28`. The landing hero and the Contact page use `min-h-[100svh]`, vertically centred, with `pt-20 sm:pt-24`. A new route with no top padding will render underneath the header.
+- Each page's main content must be visible on the first screen without scrolling (phones from 375x667 up to 1920x969 laptops). The hero photo is width-driven and capped by `100svh`, so it never gets cut off.
 
 ### Theming
 
@@ -92,7 +93,7 @@ Fonts: Geist Sans/Mono are loaded in `layout.tsx` and applied via `font-sans` on
 
 ### Home page animations
 
-`src/components/Focus/` renders the "AI engineering" cards; each card's small animated demo is in `demos.tsx`, keyed by `FocusKind`. The topics' text comes from the `focus` collection. `src/components/Background/NeuralBackground.tsx` is a light canvas network behind every page that reacts to the pointer and to clicks; it pauses when the tab is hidden and draws a still frame under `prefers-reduced-motion`.
+The `focus` collection holds the topics Jalaj is *learning* (labelled "Learning" in the admin). `src/components/Focus/FocusSection.tsx` lists them compactly on the home page; their animations (`demos.tsx`, keyed by `FocusKind`) run faintly behind every page via `src/components/Background/AmbientDemos.tsx`, which mounts only the edge tiles that fit the screen and masks out the centre so text stays readable. `src/components/Background/NeuralBackground.tsx` is the canvas network: the pointer links to nearby nodes, a click on empty background adds a neuron and fires signals along the links, and a random node fires every few seconds. Both pause when the tab is hidden and respect `prefers-reduced-motion`; `ReducedMotion.tsx` applies the setting to all Framer Motion animations.
 
 ### Resume flow
 

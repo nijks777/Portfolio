@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { getProfile } from '@/lib/content/store';
+import { getExperienceDuration } from '@/lib/experience';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -17,7 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const profile = await getProfile();
   return {
     title: profile.seo.title,
-    description: profile.seo.description,
+    // The description may use {experience}, like the intros.
+    description: profile.seo.description.replaceAll(
+      '{experience}',
+      getExperienceDuration(profile.careerStartDate)
+    ),
   };
 }
 

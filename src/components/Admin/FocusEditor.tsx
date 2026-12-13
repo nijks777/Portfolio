@@ -43,8 +43,8 @@ export default function FocusEditor({ initial }: { initial: FocusData }) {
       className="space-y-6"
     >
       <Card
-        title="AI focus section"
-        description="The animated section on the home page. Each topic has its own animation; you choose the words, the order and which ones show."
+        title="Learning topics"
+        description="The topics you're learning. They show as a short list on the home page, and their animations run faintly in the background of every page. Hide a topic to remove both."
       >
         <div className="space-y-4">
           <Field label="Heading">
@@ -105,7 +105,7 @@ export default function FocusEditor({ initial }: { initial: FocusData }) {
 
       <div className="flex justify-end">
         <Button type="submit" busy={saving}>
-          Save AI focus
+          Save learning topics
         </Button>
       </div>
       <Notice notice={notice} />

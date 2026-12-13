@@ -1,10 +1,12 @@
 'use client';
 
+import { Plus, Trash2 } from 'lucide-react';
 import type { Profile } from '@/lib/content/types';
 import {
   Button,
   Card,
   Field,
+  IconButton,
   ImageField,
   Notice,
   TagInput,
@@ -86,6 +88,70 @@ export default function ProfileEditor({ initial }: { initial: Profile }) {
           <Field label="About page intro" hint={MARKUP_HINT}>
             <TextArea rows={4} value={data.aboutIntro} onChange={(v) => set('aboutIntro', v)} />
           </Field>
+          <div className="space-y-1.5">
+            <p className="text-fg text-sm font-medium">About page highlights</p>
+            <div className="space-y-2">
+              {(data.aboutHighlights ?? []).map((h, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <TextInput
+                    value={h.label}
+                    placeholder="Label"
+                    aria-label={`Highlight ${i + 1} label`}
+                    className="w-32 shrink-0"
+                    onChange={(v) =>
+                      set(
+                        'aboutHighlights',
+                        (data.aboutHighlights ?? []).map((x, j) =>
+                          j === i ? { ...x, label: v } : x
+                        )
+                      )
+                    }
+                  />
+                  <TextInput
+                    value={h.value}
+                    placeholder="Text"
+                    aria-label={`Highlight ${i + 1} text`}
+                    onChange={(v) =>
+                      set(
+                        'aboutHighlights',
+                        (data.aboutHighlights ?? []).map((x, j) =>
+                          j === i ? { ...x, value: v } : x
+                        )
+                      )
+                    }
+                  />
+                  <IconButton
+                    label="Remove highlight"
+                    danger
+                    onClick={() =>
+                      set(
+                        'aboutHighlights',
+                        (data.aboutHighlights ?? []).filter((_, j) => j !== i)
+                      )
+                    }
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </IconButton>
+                </div>
+              ))}
+              <Button
+                variant="ghost"
+                onClick={() =>
+                  set('aboutHighlights', [
+                    ...(data.aboutHighlights ?? []),
+                    { label: '', value: '' },
+                  ])
+                }
+              >
+                <Plus className="h-4 w-4" />
+                Add highlight
+              </Button>
+            </div>
+            <p className="text-muted text-xs">
+              Short facts shown beside the About intro, like Now, Education or
+              Research.
+            </p>
+          </div>
           <Field label="Skills" hint="The tags under your intro.">
             <TagInput value={data.skills} onChange={(v) => set('skills', v)} />
           </Field>
@@ -148,7 +214,7 @@ export default function ProfileEditor({ initial }: { initial: Profile }) {
           </Field>
           <Field
             label="Search description"
-            hint="The summary Google and link previews show."
+            hint="The summary Google and link previews show. {experience} works here too."
             className="sm:col-span-2"
           >
             <TextArea

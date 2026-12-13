@@ -32,7 +32,7 @@ export default async function AdminHome() {
     { href: '/admin/profile', icon: UserRound, title: 'Profile', text: 'Photo, intro, skills, links and contact details' },
     { href: '/admin/projects', icon: FolderKanban, title: 'Projects', text: `${projects.projects.length} projects in ${projects.sections.length} sections` },
     { href: '/admin/timeline', icon: History, title: 'Career timeline', text: `${timeline.events.length} entries on the About page` },
-    { href: '/admin/focus', icon: BrainCircuit, title: 'AI focus', text: `${focus.topics.filter((t) => !t.hidden).length} animated topics on the home page` },
+    { href: '/admin/focus', icon: BrainCircuit, title: 'Learning', text: `${focus.topics.filter((t) => !t.hidden).length} learning topics, animated in the background` },
     { href: '/admin/learnings', icon: Award, title: 'Certificates', text: `${certs.certificates.length} certificates` },
     {
       href: '/admin/resume',

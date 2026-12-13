@@ -28,22 +28,22 @@ export default function LearningsView({
   };
 
   return (
-    <div className="relative min-h-screen pt-24 pb-16 sm:pt-28 lg:pt-32">
+    <div className="relative min-h-screen pt-20 pb-16 sm:pt-24 lg:pt-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-12 text-center"
+          className="mb-8 text-center sm:mb-10"
         >
-          <p className="text-accent mb-3 font-mono text-xs font-medium tracking-[0.18em] uppercase">
+          <p className="text-accent mb-2 font-mono text-xs font-medium tracking-[0.18em] uppercase">
             Learning
           </p>
-          <h1 className="text-fg-strong mb-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+          <h1 className="text-fg-strong mb-2 text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
             Certifications & Learning
           </h1>
-          <p className="text-muted mx-auto max-w-2xl text-base sm:text-lg">
+          <p className="text-muted mx-auto max-w-2xl text-sm sm:text-base">
             Continuous learning and professional development achievements
           </p>
         </motion.div>
