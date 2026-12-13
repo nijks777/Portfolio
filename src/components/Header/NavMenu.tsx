@@ -13,6 +13,7 @@ import {
   GraduationCap,
 } from 'lucide-react';
 import EmailModal from '@/components/EmailModal';
+import { downloadResume } from '@/lib/download-resume';
 
 interface NavLink {
   href: string;
@@ -58,28 +59,7 @@ export default function NavMenu() {
     try {
       setIsDownloading(true);
 
-      const response = await fetch('/api/resume/download');
-
-      if (!response.ok) {
-        throw new Error('Failed to download resume');
-      }
-
-      // Get the blob from the response
-      const blob = await response.blob();
-
-      // Create a temporary URL for the blob
-      const url = window.URL.createObjectURL(blob);
-
-      // Create a temporary anchor element and trigger download
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = 'Jalaj_Sharma_Resume.pdf';
-      document.body.appendChild(link);
-      link.click();
-
-      // Cleanup
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
+      await downloadResume();
 
       // Close the dropdown after successful download
       setShowResumeButtons(false);
@@ -138,7 +118,7 @@ export default function NavMenu() {
                     {pathname === link.href ? (
                       <motion.span
                         layoutId="activeNav"
-                        className="absolute -bottom-1 left-0 h-0.5 w-full bg-gradient-to-r from-orange-500 to-orange-600"
+                        className="absolute -bottom-1 left-0 h-0.5 w-full bg-accent"
                         transition={{
                           type: 'spring',
                           stiffness: 380,
@@ -146,7 +126,7 @@ export default function NavMenu() {
                         }}
                       />
                     ) : (
-                      <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-gradient-to-r from-orange-500 to-orange-600 transition-all duration-300 group-hover:w-full" />
+                      <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-accent transition-all duration-300 group-hover:w-full" />
                     )}
                   </span>
                 </button>
@@ -170,7 +150,7 @@ export default function NavMenu() {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => setShowResumeButtons(false)}
-                          className="group relative cursor-pointer overflow-hidden rounded-md bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-2 text-sm font-medium whitespace-nowrap text-white shadow-md transition-all hover:scale-105 hover:shadow-lg active:scale-95"
+                          className="group relative cursor-pointer overflow-hidden rounded-md bg-accent px-4 py-2 text-sm font-medium whitespace-nowrap text-accent-contrast shadow-md transition-all hover:scale-105 hover:shadow-lg active:scale-95"
                         >
                           <span className="relative z-10 flex items-center gap-2">
                             <motion.div
@@ -187,7 +167,7 @@ export default function NavMenu() {
                             </motion.div>
                             View Resume
                           </span>
-                          <span className="absolute inset-0 -z-0 bg-gradient-to-r from-orange-600 to-orange-700 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                          <span className="absolute inset-0 -z-0 bg-accent-strong opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                         </a>
 
                         {/* Download Resume Button */}
@@ -195,7 +175,7 @@ export default function NavMenu() {
                           onClick={handleDownloadResume}
                           disabled={isDownloading}
                           className={cn(
-                            'group bg-surface text-accent hover:bg-accent-soft relative cursor-pointer overflow-hidden rounded-md border-2 border-orange-500 px-4 py-2 text-sm font-medium whitespace-nowrap shadow-md transition-all hover:scale-105 hover:shadow-lg active:scale-95',
+                            'group bg-surface text-accent hover:bg-accent-soft relative cursor-pointer overflow-hidden rounded-md border-2 border-accent px-4 py-2 text-sm font-medium whitespace-nowrap shadow-md transition-all hover:scale-105 hover:shadow-lg active:scale-95',
                             isDownloading &&
                               'cursor-not-allowed opacity-50 hover:scale-100'
                           )}
@@ -257,7 +237,7 @@ export default function NavMenu() {
                   {pathname === link.href ? (
                     <motion.span
                       layoutId="activeNav"
-                      className="absolute -bottom-1 left-0 h-0.5 w-full bg-gradient-to-r from-orange-500 to-orange-600"
+                      className="absolute -bottom-1 left-0 h-0.5 w-full bg-accent"
                       transition={{
                         type: 'spring',
                         stiffness: 380,
@@ -265,7 +245,7 @@ export default function NavMenu() {
                       }}
                     />
                   ) : (
-                    <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-gradient-to-r from-orange-500 to-orange-600 transition-all duration-300 group-hover:w-full" />
+                    <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-accent transition-all duration-300 group-hover:w-full" />
                   )}
                 </span>
               </Link>

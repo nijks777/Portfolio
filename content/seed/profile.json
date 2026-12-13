@@ -1,0 +1,37 @@
+{
+  "name": "Jalaj Sharma",
+  "role": "Software Developer / AI Developer",
+  "photo": "/assets/images/jalaj_image.jpeg",
+  "careerStartDate": "2024-02-05",
+  "heroIntro": "Software Developer with {experience} of professional experience building applications that run at scale. Currently at **Sigma Staffing Solutions**, where I own **ProcessPulse**, an HRMS platform serving 20+ clients — I built its payroll, leave and onsite attendance systems — and built **Job24**, their job portal, from scratch with granular permissioning. I ship end to end: FastAPI, Python and PostgreSQL through to hosting on Ubuntu/Linux VPS infrastructure. I also build next-gen AI-powered applications with GenAI and agentic AI.",
+  "aboutIntro": "I'm a Software Developer with {experience} of professional experience, currently at Sigma Staffing Solutions. I've worked on applications running at scale, designed scalable systems, and built next-gen AI-powered applications.",
+  "skills": [
+    "FastAPI",
+    "Python",
+    "PostgreSQL",
+    ".NET",
+    "VPS Hosting (Ubuntu/Linux)",
+    "Backend Principles",
+    "System Design",
+    "GenAI",
+    "Agentic AI"
+  ],
+  "availability": {
+    "show": true,
+    "text": "Available for opportunities"
+  },
+  "socials": {
+    "github": "https://github.com/nijks777",
+    "linkedin": "https://www.linkedin.com/in/jalaj-sharma-5b1734211"
+  },
+  "contact": {
+    "email": "jalaj.ka.sharma@gmail.com",
+    "phone": "7007752950",
+    "linkedin": "https://www.linkedin.com/in/jalaj-sharma-5b1734211/"
+  },
+  "resumeFileName": "Jalaj_Sharma_Resume.pdf",
+  "seo": {
+    "title": "Jalaj Sharma - Portfolio",
+    "description": "Software Developer with 2 years 6 months of experience building applications at scale — scalable systems, APIs and AI-powered products."
+  }
+}

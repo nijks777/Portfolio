@@ -2,11 +2,15 @@
 
 import { motion } from 'framer-motion';
 import { useEffect, useRef } from 'react';
+import { RotateCcw, Sparkles, X } from 'lucide-react';
 import MessageList from './MessageList';
+import MessageInput from './MessageInput';
 import PresetMessages from './PresetMessages';
 import { Message } from './types';
 
 interface ChatWindowProps {
+  ownerName: string;
+  aiEnabled: boolean;
   messages: Message[];
   isTyping: boolean;
   onSendMessage: (message: string) => void;
@@ -15,6 +19,8 @@ interface ChatWindowProps {
 }
 
 const ChatWindow = ({
+  ownerName,
+  aiEnabled,
   messages,
   isTyping,
   onSendMessage,
@@ -23,84 +29,65 @@ const ChatWindow = ({
 }: ChatWindowProps) => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping]);
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20, scale: 0.95 }}
+      role="dialog"
+      aria-label={`Ask about ${ownerName}`}
+      initial={{ opacity: 0, y: 20, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 20, scale: 0.95 }}
+      exit={{ opacity: 0, y: 20, scale: 0.97 }}
       transition={{ duration: 0.2 }}
-      className="border-border bg-surface fixed right-4 bottom-24 left-4 z-40 flex h-[min(600px,calc(100dvh-8rem))] flex-col overflow-hidden rounded-2xl border shadow-2xl sm:right-6 sm:left-auto sm:w-[400px]"
+      className="border-border bg-surface fixed right-3 bottom-20 left-3 z-40 flex h-[min(620px,calc(100dvh-7rem))] flex-col overflow-hidden rounded-2xl border shadow-2xl sm:right-6 sm:bottom-24 sm:left-auto sm:w-[400px]"
     >
-      {/* Header */}
-      <div className="border-border flex items-center justify-between border-b bg-gradient-to-r from-orange-500 to-orange-600 p-4">
+      <div className="border-border flex items-center justify-between border-b px-4 py-3">
         <div className="flex items-center gap-3">
-          <div className="bg-surface flex h-10 w-10 items-center justify-center rounded-full">
-            <span className="text-2xl">🤖</span>
+          <div className="bg-accent-soft text-accent flex h-9 w-9 items-center justify-center rounded-full">
+            <Sparkles className="h-4 w-4" />
           </div>
           <div>
-            <h3 className="font-semibold text-white">Most Asked Questions</h3>
-            <p className="text-xs text-white/80">Learn more about Jalaj</p>
+            <h3 className="text-fg-strong text-sm font-semibold">
+              Ask about {ownerName}
+            </h3>
+            <p className="text-muted text-xs">
+              {aiEnabled
+                ? 'Answers come from this portfolio and resume'
+                : 'Most asked questions'}
+            </p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           {messages.length > 0 && (
             <button
               onClick={onClearHistory}
-              className="rounded-lg p-2 transition-colors hover:bg-white/10"
-              title="Clear chat history"
+              className="text-muted hover:text-fg-strong hover:bg-surface-hover cursor-pointer rounded-lg p-2 transition-colors"
+              aria-label="Start over"
+              title="Start over"
             >
-              <svg
-                className="h-5 w-5 text-white"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                />
-              </svg>
+              <RotateCcw className="h-4 w-4" />
             </button>
           )}
           <button
             onClick={onClose}
-            className="rounded-lg p-2 transition-colors hover:bg-white/10"
+            className="text-muted hover:text-fg-strong hover:bg-surface-hover cursor-pointer rounded-lg p-2 transition-colors"
+            aria-label="Close chat"
           >
-            <svg
-              className="h-5 w-5 text-white"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
+            <X className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      {/* Messages Area */}
-      <div className="flex-1 space-y-4 overflow-y-auto p-4">
+      <div className="flex-1 space-y-4 overflow-y-auto p-4" aria-live="polite">
         {messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center text-center">
-            <div className="mb-4 text-6xl">👋</div>
-            <h4 className="text-fg-strong mb-2 text-lg font-semibold">
-              Welcome!
+            <h4 className="text-fg-strong mb-1 text-base font-semibold">
+              Hi, what would you like to know?
             </h4>
-            <p className="text-muted mb-6 text-sm">
-              I&apos;m here to help you learn more about Jalaj&apos;s work and
-              experience.
+            <p className="text-muted mb-5 max-w-xs text-sm">
+              Pick a question{aiEnabled ? ' or type your own below' : ''}.
             </p>
             <PresetMessages onSelectMessage={onSendMessage} />
           </div>
@@ -112,7 +99,11 @@ const ChatWindow = ({
         )}
       </div>
 
-      {/* Input Area - Removed as per user request */}
+      {aiEnabled && (
+        <div className="border-border border-t p-3">
+          <MessageInput onSendMessage={onSendMessage} disabled={isTyping} />
+        </div>
+      )}
     </motion.div>
   );
 };

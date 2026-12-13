@@ -1,0 +1,42 @@
+{
+  "heading": "What I'm building with right now",
+  "subheading": "The AI engineering stack I work in and study every day. Click a topic to watch it run.",
+  "topics": [
+    {
+      "kind": "rag",
+      "title": "Retrieval-Augmented Generation",
+      "blurb": "Grounding answers in real documents: chunking, embeddings, vector search and re-ranking, so the model cites what it read instead of guessing.",
+      "tags": ["Embeddings", "Vector DB", "Re-ranking", "Pinecone"]
+    },
+    {
+      "kind": "agents",
+      "title": "Agentic AI",
+      "blurb": "Agents that plan, call tools, read the result and decide the next step, built as graphs with LangGraph and wired to real APIs through MCP.",
+      "tags": ["LangGraph", "Tool calling", "MCP", "Planning"]
+    },
+    {
+      "kind": "multimodal",
+      "title": "Multimodal",
+      "blurb": "Text, images and voice in one pipeline: models that read a screenshot, listen to a call and answer in the same conversation.",
+      "tags": ["Vision", "Voice", "VAPI"]
+    },
+    {
+      "kind": "structured-output",
+      "title": "Structured Output",
+      "blurb": "Turning free text into typed data the backend can trust, with JSON schemas and Pydantic models the response has to fit.",
+      "tags": ["JSON Schema", "Pydantic", "Function calling"]
+    },
+    {
+      "kind": "guardrails",
+      "title": "Guardrails",
+      "blurb": "Checks on the way in and the way out: prompt-injection filters, PII redaction and policy checks before anything reaches a user.",
+      "tags": ["Prompt injection", "PII", "Moderation"]
+    },
+    {
+      "kind": "evals",
+      "title": "Evals",
+      "blurb": "Measuring quality instead of eyeballing it: test sets, LLM-as-judge scoring and traces in LangSmith on every change.",
+      "tags": ["LangSmith", "LLM-as-judge", "Regression tests"]
+    }
+  ]
+}

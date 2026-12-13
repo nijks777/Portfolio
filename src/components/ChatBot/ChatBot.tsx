@@ -1,78 +1,135 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import ChatIcon from './ChatIcon';
 import ChatWindow from './ChatWindow';
 import { Message } from './types';
 import { presetResponses } from './presetResponses';
 
-const ChatBot = () => {
+interface ChatBotProps {
+  /** First name shown in the chat header. */
+  ownerName: string;
+  /** True when the server has an AI key, so free-text questions work. */
+  aiEnabled: boolean;
+}
+
+const newId = () =>
+  `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+
+const ChatBot = ({ ownerName, aiEnabled }: ChatBotProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isTyping, setIsTyping] = useState(false);
+  const pending = useRef<AbortController | null>(null);
+
+  const reply = (content: string, action?: Message['action']) =>
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: newId(),
+        role: 'assistant',
+        content,
+        timestamp: new Date().toISOString(),
+        action,
+      },
+    ]);
 
   const handleSendMessage = async (content: string) => {
-    // Add user message
+    if (isTyping) return;
     const userMessage: Message = {
-      id: Date.now().toString(),
+      id: newId(),
       role: 'user',
       content,
       timestamp: new Date().toISOString(),
     };
-
-    setMessages((prev) => [...prev, userMessage]);
+    const history = [...messages, userMessage];
+    setMessages(history);
     setIsTyping(true);
 
-    // Check if there's a preset response
-    setTimeout(() => {
-      const presetResponse = presetResponses[content];
+    const preset = presetResponses[content];
+    const action = preset?.action as Message['action'];
 
-      const botMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: 'assistant',
-        content: presetResponse
-          ? presetResponse.content
-          : 'Thanks for your message! The backend API will be connected in Step 4 for custom responses.',
-        timestamp: new Date().toISOString(),
-        action: presetResponse?.action as
-          | 'contact'
-          | 'view-resume'
-          | 'projects'
-          | undefined,
+    // Without an AI key the widget answers only the preset questions.
+    if (!aiEnabled) {
+      setTimeout(() => {
+        reply(
+          preset
+            ? preset.content
+            : 'I can only answer the suggested questions here. For anything else, the contact page is the fastest way to reach me.',
+          action
+        );
+        setIsTyping(false);
+      }, 500);
+      return;
+    }
+
+    const controller = new AbortController();
+    pending.current = controller;
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          messages: history.map(({ role, content }) => ({ role, content })),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        reply?: string;
+        error?: string;
       };
-
-      setMessages((prev) => [...prev, botMessage]);
+      if (res.ok && data.reply) {
+        reply(data.reply, action);
+      } else if (preset) {
+        // Fall back to the written answer if the AI is unavailable.
+        reply(preset.content, action);
+      } else {
+        reply(
+          data.error ??
+            'The assistant is unavailable right now. Please try the contact page.'
+        );
+      }
+    } catch (error) {
+      if ((error as Error).name !== 'AbortError') {
+        reply(
+          preset?.content ??
+            'Something went wrong reaching the assistant. Please try again.',
+          action
+        );
+      }
+    } finally {
+      if (pending.current === controller) pending.current = null;
       setIsTyping(false);
-    }, 1000);
+    }
   };
 
-  const handleClearHistory = () => {
+  const reset = () => {
+    pending.current?.abort();
+    pending.current = null;
+    setIsTyping(false);
     setMessages([]);
-    localStorage.removeItem('chatbot-messages');
   };
 
   const handleClose = () => {
     setIsOpen(false);
-    // Clear messages when closing so it shows preset questions on reopen
-    setMessages([]);
-    localStorage.removeItem('chatbot-messages');
+    // Start fresh next time so the suggested questions show again.
+    reset();
   };
 
   return (
     <>
-      {/* Floating Chat Icon */}
-      <ChatIcon isOpen={isOpen} onClick={() => setIsOpen(!isOpen)} />
-
-      {/* Chat Window */}
+      <ChatIcon isOpen={isOpen} onClick={() => (isOpen ? handleClose() : setIsOpen(true))} />
       <AnimatePresence>
         {isOpen && (
           <ChatWindow
+            ownerName={ownerName}
+            aiEnabled={aiEnabled}
             messages={messages}
             isTyping={isTyping}
             onSendMessage={handleSendMessage}
             onClose={handleClose}
-            onClearHistory={handleClearHistory}
+            onClearHistory={reset}
           />
         )}
       </AnimatePresence>

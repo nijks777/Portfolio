@@ -10,7 +10,8 @@ npm run dev          # dev server on http://localhost:3000
 npm run build        # production build
 npm run start        # serve the production build (run build first)
 npm run lint         # eslint
-npx tsc --noEmit     # typecheck (no npm script for this)
+npm run typecheck    # tsc --noEmit
+npm run admin:hash-password   # prints an ADMIN_PASSWORD_HASH line
 npx prettier --write .   # format (no npm script for this)
 ```
 
@@ -18,16 +19,31 @@ There is no test framework installed — no test runner, no test files, no `npm 
 
 ## Architecture
 
-Next.js 16 App Router + React 19 + TypeScript (strict) + Tailwind CSS v4. Client-side only; there is no database, no ORM, and no auth.
+Next.js 16 App Router + React 19 + TypeScript (strict) + Tailwind CSS v4. There is no database: content lives in JSON files read at request time and edited through a password-protected admin portal. See `docs/admin.md` for setup, env vars and deployment.
 
 **Two top-level source roots**, which is easy to trip over:
 
-- `app/` — routes only (`/`, `/about`, `/projects`, `/resume`, `/contact`, `/learnings`), plus `layout.tsx`, `globals.css`, and `app/api/`.
+- `app/` — routes only. Public pages are in the `app/(site)/` route group (`/`, `/about`, `/projects`, `/resume`, `/contact`, `/learnings`); the admin portal is `app/admin/` (`login` plus the `(panel)` group); API routes are in `app/api/`.
 - `src/` — all components and libs. The `@/*` path alias maps to `./src/*` (**not** to the repo root), so `@/components/Header` resolves to `src/components/Header`.
 
-Pages are self-contained: each `app/*/page.tsx` is a 120–320 line `'use client'` component that inlines its own data (project lists, timeline entries, skill lists) as local `const` arrays. There is no shared content/data layer. To change portfolio content, edit the page that renders it.
+### Content store
 
-`app/layout.tsx` renders `<Header />` and `<ChatBot />` around every page, so the nav and the floating chat widget exist on all routes without per-page wiring.
+All portfolio content (profile, projects and sections, career timeline, certificates, the "currently learning" focus topics, uploaded images and the resume) goes through `src/lib/content/`:
+
+- `types.ts` describes every collection; `validate.ts` checks admin input (including URL schemes).
+- `store.ts` reads `$DATA_DIR/<name>.json`, falling back to the committed seed in `content/seed/<name>.json`. Writes are atomic and keep rolling backups in `$DATA_DIR/backups/`.
+- `media.ts` stores uploads in `$DATA_DIR/uploads/`, served by `app/api/media/[name]`. The resume falls back to `public/documents/Jalaj_Sharma_Resume.pdf` until one is uploaded.
+- Public pages are server components marked `dynamic = 'force-dynamic'` that load content and pass it as props to client views (`src/components/*/…View.tsx`). **Don't inline content in components**; add a field to the types, the seed and the admin editor instead.
+
+`DATA_DIR` defaults to `./data` (gitignored). Production should point it outside the checkout.
+
+### Admin and auth
+
+- `src/lib/admin/auth.ts`: scrypt password check against `ADMIN_PASSWORD_HASH` (or `ADMIN_PASSWORD`), HMAC-signed session cookie keyed by `ADMIN_SESSION_SECRET`, and a login throttle. `guard.ts` protects admin API routes (session plus Origin check).
+- `proxy.ts` (Next 16's middleware) redirects unauthenticated `/admin` visits to the login, and when `ADMIN_HOST` is set it serves the portal only on that host.
+- The editors live in `src/components/Admin/`. Never put credentials or secrets in code, seeds or `.env.example`.
+
+`app/(site)/layout.tsx` renders `<NeuralBackground />`, `<Header />` and `<ChatBot />` around every public page.
 
 **The header is `fixed` and `<main>` has no top padding**, so every page must clear it itself. Two coupled constants:
 
@@ -48,6 +64,8 @@ The site is **dark-first**. `app/globals.css` defines the dark palette on `:root
 | `border-border` / `border-border-strong` | hairlines, outlines (also `ring-border`) |
 | `text-fg-strong` / `text-fg` / `text-muted` | headings / body / secondary |
 | `text-accent`, `bg-accent`, `bg-accent-soft` | the orange accent |
+| `text-signal`, `bg-signal-soft` | secondary blue, used by the AI demos |
+| `text-ok` / `text-bad` | pass / fail states in the demos |
 | `text-accent-contrast` | text sitting *on* an accent fill |
 
 Two things that bite on a dark background:
@@ -63,27 +81,28 @@ Fonts: Geist Sans/Mono are loaded in `layout.tsx` and applied via `font-sans` on
 - Tailwind classes are composed with `cn()` from `@/lib/utils` (clsx + tailwind-merge) — use it rather than template-string concatenation so conflicting classes merge correctly.
 - Animation is Framer Motion (`motion`, `AnimatePresence`); icons are `lucide-react`. Both are already the established choice — don't introduce a second library for either.
 - Most components need `'use client'` because nearly everything uses hooks or Framer Motion.
-- Hover-only affordances need a touch fallback. Cards use the `[@media(hover:hover)]:` variant to show a hover overlay on pointer devices and an inline equivalent everywhere else — see the tech-stack list in `app/projects/page.tsx`.
+- Hover-only affordances need a touch fallback. Cards use the `[@media(hover:hover)]:` variant to show a hover overlay on pointer devices and an inline equivalent everywhere else — see the tech-stack list in `src/components/Projects/ProjectsView.tsx`.
 - Modals render through `createPortal(…, document.body)` with a `mounted` state guard to avoid SSR hydration mismatch — see `src/components/EmailModal.tsx`. Follow that pattern for new overlays.
 
 ### ChatBot
 
-`src/components/ChatBot/` is UI-complete but has **no backend**. `ChatBot.tsx` holds all state and, on send, does a `setTimeout(1000)` lookup against `presetResponses.ts` — a `Record<string, {content, action?}>` keyed by the **exact preset question string**. Anything not matching that map returns a hardcoded placeholder. Preset answers are markdown strings rendered by `react-markdown`; an optional `action` (`"contact" | "view-resume" | "projects"`) renders a CTA button via `ActionButton.tsx`.
+`src/components/ChatBot/` shows suggested questions answered from `presetResponses.ts` (keyed by the **exact preset question string**, so a label change needs the matching key change). When `ANTHROPIC_API_KEY` is set, a free-text box appears and questions go to `POST /api/chat` (`app/api/chat/route.ts`), which grounds the answer in the content store (`src/lib/chat/context.ts`) plus the resume PDF, with per-IP and daily limits in `src/lib/chat/limits.ts`. Without a key the route returns 503 and the widget stays preset-only.
 
-So: editing a preset question label without editing the matching key in `presetResponses.ts` silently breaks that response.
+`docs/chatbot-plan.md` is an older aspirational plan (FastAPI, LangGraph, voice, MCP); treat it as a roadmap, not a description of the code.
 
-`docs/chatbot-plan.md` is a 30-step aspirational plan (FastAPI, LangGraph, RAG, voice, MCP). None of it is implemented. Treat it as a roadmap, not a description of the code.
+### Home page animations
+
+`src/components/Focus/` renders the "AI engineering" cards; each card's small animated demo is in `demos.tsx`, keyed by `FocusKind`. The topics' text comes from the `focus` collection. `src/components/Background/NeuralBackground.tsx` is a light canvas network behind every page that reacts to the pointer and to clicks; it pauses when the tab is hidden and draws a still frame under `prefers-reduced-motion`.
 
 ### Resume flow
 
-- `GET /api/resume/download` (`app/api/resume/download/route.ts`) streams `public/documents/Jalaj_Sharma_Resume.pdf` with a `Content-Disposition: attachment` header.
+- `GET /api/resume/download` and `GET /api/resume/view` serve the uploaded resume, or the committed PDF until one is uploaded.
 - `src/components/Header/NavMenu.tsx` also POSTs to `/api/resume/send` from the email-capture modal — **that route does not exist**, so email requests currently 404. `RESUME_REQUESTS.md` documents the intended DB-backed behavior and an `npm run resume-requests` CLI; neither the route, the database, nor the script exists yet.
 
 ## Known documentation drift
 
 Several docs describe things that are not in the repo. Verify against `package.json` before relying on them:
 
-- `README.md` claims Neon DB, Prisma, LangGraph/LangChain, a Timeline component, and Contact/About/Projects component folders. None are installed or present. Actual deps: next, react, framer-motion, lucide-react, react-markdown, clsx, tailwind-merge.
 - `Steps.md` (20 phases) and `docs/chatbot-plan.md` are forward-looking plans.
 - `src/components/Footer/Footer.tsx` exists but is never rendered — `layout.tsx` does not include it.
 - `.gitignore` ignores `/src/generated/prisma`, left over from the planned Prisma setup.

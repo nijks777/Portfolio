@@ -110,7 +110,7 @@ export default function EmailModal({
 
               {/* Header */}
               <div className="mb-6 flex items-center gap-3">
-                <div className="rounded-full bg-gradient-to-r from-orange-500 to-orange-600 p-3">
+                <div className="rounded-full bg-accent p-3">
                   <Mail className="h-6 w-6 text-white" />
                 </div>
                 <div>
@@ -143,7 +143,7 @@ export default function EmailModal({
                     placeholder="your.email@example.com"
                     disabled={isSubmitting}
                     className={cn(
-                      'border-border-strong text-fg-strong w-full rounded-lg border px-4 py-3 placeholder-gray-400 transition-all focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50',
+                      'border-border-strong text-fg-strong w-full rounded-lg border px-4 py-3 placeholder-gray-400 transition-all focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50',
                       error &&
                         'border-red-500 focus:border-red-500 focus:ring-red-500/20'
                     )}
@@ -172,7 +172,7 @@ export default function EmailModal({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="group relative flex-1 overflow-hidden rounded-lg bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-3 font-medium text-white shadow-lg transition-all hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
+                    className="group relative flex-1 overflow-hidden rounded-lg bg-accent px-4 py-3 font-medium text-accent-contrast shadow-lg transition-all hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <span className="relative z-10 flex items-center justify-center gap-2">
                       {isSubmitting ? (
@@ -184,7 +184,7 @@ export default function EmailModal({
                         'Send Resume'
                       )}
                     </span>
-                    <span className="absolute inset-0 -z-0 bg-gradient-to-r from-orange-600 to-orange-700 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    <span className="absolute inset-0 -z-0 bg-accent-strong opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                   </button>
                 </div>
               </form>

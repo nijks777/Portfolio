@@ -80,7 +80,7 @@ export default function MobileMenu() {
                       className={cn(
                         'group relative block overflow-hidden rounded-lg px-4 py-3 text-base font-medium transition-all active:scale-95',
                         pathname === link.href
-                          ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white shadow-md'
+                          ? 'bg-accent text-accent-contrast shadow-md'
                           : 'text-fg hover:bg-surface-2 hover:text-accent'
                       )}
                     >

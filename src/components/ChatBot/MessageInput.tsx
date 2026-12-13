@@ -1,23 +1,26 @@
 'use client';
 
-import { useState, useRef, KeyboardEvent } from 'react';
-import { motion } from 'framer-motion';
+import { useRef, useState, KeyboardEvent } from 'react';
+import { SendHorizontal } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 interface MessageInputProps {
   onSendMessage: (message: string) => void;
+  disabled?: boolean;
 }
 
-const MessageInput = ({ onSendMessage }: MessageInputProps) => {
+const MAX = 600;
+
+const MessageInput = ({ onSendMessage, disabled }: MessageInputProps) => {
   const [message, setMessage] = useState('');
-  const [isRecording, setIsRecording] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const canSend = !disabled && message.trim().length > 0;
 
   const handleSend = () => {
-    if (message.trim()) {
-      onSendMessage(message.trim());
-      setMessage('');
-      inputRef.current?.focus();
-    }
+    if (!canSend) return;
+    onSendMessage(message.trim());
+    setMessage('');
+    inputRef.current?.focus();
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -27,85 +30,36 @@ const MessageInput = ({ onSendMessage }: MessageInputProps) => {
     }
   };
 
-  const handleVoiceInput = () => {
-    // TODO: Implement voice input in Step 22
-    setIsRecording(!isRecording);
-    alert('Voice input will be implemented in Step 22!');
-  };
-
   return (
     <div className="flex items-end gap-2">
-      {/* Voice Input Button */}
-      <motion.button
-        onClick={handleVoiceInput}
-        className={`rounded-lg p-3 transition-colors ${
-          isRecording
-            ? 'bg-red-500 text-white'
-            : 'bg-surface-2 text-muted hover:bg-surface-2'
-        }`}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        title="Voice input (coming in Step 22)"
-      >
-        <svg
-          className="h-5 w-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"
-          />
-        </svg>
-      </motion.button>
-
-      {/* Text Input */}
-      <div className="relative flex-1">
-        <textarea
-          ref={inputRef}
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder="Type your message..."
-          className="bg-surface-2 text-fg-strong max-h-32 w-full resize-none rounded-lg px-4 py-3 pr-12 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-          rows={1}
-          style={{
-            minHeight: '48px',
-            maxHeight: '128px',
-          }}
-        />
-        {/* Character count or typing indicator can go here */}
-      </div>
-
-      {/* Send Button */}
-      <motion.button
+      <label className="sr-only" htmlFor="chat-input">
+        Your question
+      </label>
+      <textarea
+        id="chat-input"
+        ref={inputRef}
+        value={message}
+        maxLength={MAX}
+        onChange={(e) => setMessage(e.target.value)}
+        onKeyDown={handleKeyDown}
+        placeholder="Ask about experience, projects, skills..."
+        rows={1}
+        className="bg-surface-2 text-fg-strong placeholder:text-muted border-border focus:border-accent max-h-32 min-h-[44px] flex-1 resize-none rounded-xl border px-3.5 py-2.5 text-sm focus:outline-none"
+      />
+      <button
+        type="button"
         onClick={handleSend}
-        disabled={!message.trim()}
-        className={`rounded-lg p-3 transition-colors ${
-          message.trim()
-            ? 'bg-gradient-to-r from-orange-500 to-orange-600 text-white hover:shadow-lg'
+        disabled={!canSend}
+        aria-label="Send"
+        className={cn(
+          'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors',
+          canSend
+            ? 'bg-accent text-accent-contrast cursor-pointer'
             : 'bg-surface-2 text-muted cursor-not-allowed'
-        }`}
-        whileHover={message.trim() ? { scale: 1.05 } : {}}
-        whileTap={message.trim() ? { scale: 0.95 } : {}}
+        )}
       >
-        <svg
-          className="h-5 w-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
-          />
-        </svg>
-      </motion.button>
+        <SendHorizontal className="h-5 w-5" />
+      </button>
     </div>
   );
 };

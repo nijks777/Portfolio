@@ -1,0 +1,91 @@
+{
+  "certificates": [
+    {
+      "id": "docker-k8s-aws",
+      "title": "Docker, Kubernetes & AWS with GitHub Actions for DevOps",
+      "issuer": "Udemy",
+      "credentialUrl": "https://www.udemy.com/certificate/UC-4ef75747-cdfc-4600-ada2-2744f8e4069a/",
+      "skills": [
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "GitHub Actions",
+        "DevOps"
+      ]
+    },
+    {
+      "id": "agentic-ai",
+      "title": "Complete Agentic AI Bootcamp With LangGraph and Langchain",
+      "issuer": "Udemy",
+      "credentialUrl": "https://www.udemy.com/certificate/UC-e30ff7c2-8264-4583-8f9f-98b13e9f1f08/",
+      "skills": [
+        "LangGraph",
+        "LangChain",
+        "Agentic AI",
+        "AI Development"
+      ]
+    },
+    {
+      "id": "backend-engineering",
+      "title": "Fundamentals of Backend Engineering",
+      "issuer": "Udemy",
+      "credentialUrl": "https://www.udemy.com/certificate/UC-3ec67eb4-aaa6-4e02-a595-5baf683d5858/",
+      "skills": [
+        "Backend Development",
+        "System Design",
+        "APIs",
+        "Databases"
+      ]
+    },
+    {
+      "id": "sql-server",
+      "title": "The Advanced SQL Server Masterclass For Data Analysis",
+      "issuer": "Udemy",
+      "credentialUrl": "https://www.udemy.com/certificate/UC-9ffa3c89-7b26-4e2a-b6de-e5ba3324b4f5/",
+      "skills": [
+        "SQL Server",
+        "Data Analysis",
+        "Database Management",
+        "Analytics"
+      ]
+    },
+    {
+      "id": "data-storytelling",
+      "title": "Data Storytelling and Data Visualization Mastery",
+      "issuer": "Udemy",
+      "credentialUrl": "https://www.udemy.com/certificate/UC-64e81ef3-7274-42fb-8d9a-2a281e25bf29/",
+      "skills": [
+        "Data Visualization",
+        "Data Storytelling",
+        "Analytics",
+        "Presentation"
+      ]
+    },
+    {
+      "id": "interview-prep",
+      "title": "Complete Interview Preparation - Self Paced",
+      "issuer": "GeeksforGeeks",
+      "credentialUrl": "https://media.geeksforgeeks.org/courses/certificates/f00ec168eac9bbd43e818d8cb3ec6499.pdf",
+      "skills": [
+        "DSA",
+        "Problem Solving",
+        "Interview Prep",
+        "Coding"
+      ]
+    },
+    {
+      "id": "web-dev-bootcamp",
+      "title": "The Complete 2022 Web Development Bootcamp",
+      "issuer": "Udemy",
+      "credentialUrl": "https://udemy-certificate.s3.amazonaws.com/pdf/UC-0db1eef7-d502-4dee-92ca-1d260a5f660a.pdf",
+      "skills": [
+        "Web Development",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Node.js",
+        "React"
+      ]
+    }
+  ]
+}
