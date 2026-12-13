@@ -12,7 +12,7 @@ import { getProfile } from '@/lib/content/store';
 
 export const dynamic = 'force-dynamic';
 
-const MODEL = 'claude-opus-5-5';
+const MODEL = 'claude-haiku-5-5';
 const MAX_TURNS = 12;
 const MAX_CHARS = 600;
 
@@ -84,7 +84,7 @@ export async function POST(request: Request) {
 
   // The portfolio knowledge (and the resume, when readable) lead the first
   // visitor message so that prefix is cached across questions.
-  const groundingBlocks: Anthropic.Beta.BetaContentBlockParam[] = [
+  const groundingBlocks: Anthropic.ContentBlockParam[] = [
     {
       type: 'text',
       text: `<portfolio_knowledge>\n${knowledge}\n</portfolio_knowledge>`,
@@ -100,9 +100,9 @@ export async function POST(request: Request) {
   groundingBlocks[groundingBlocks.length - 1] = {
     ...groundingBlocks[groundingBlocks.length - 1],
     cache_control: { type: 'ephemeral' },
-  } as Anthropic.Beta.BetaContentBlockParam;
+  } as Anthropic.ContentBlockParam;
 
-  const messages: Anthropic.Beta.BetaMessageParam[] = turns.map((turn, i) =>
+  const messages: Anthropic.MessageParam[] = turns.map((turn, i) =>
     i === 0
       ? {
           role: 'user',
@@ -113,11 +113,10 @@ export async function POST(request: Request) {
 
   const client = new Anthropic();
   try {
-    const response = await client.beta.messages.create({
+    const response = await client.messages.create({
       model: MODEL,
-      max_tokens: 1500,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
+      // Includes the model's thinking, so leave room beyond the short reply.
+      max_tokens: 4000,
       output_config: { effort: 'low' },
       system: chatSystemPrompt(profile.name),
       messages,
